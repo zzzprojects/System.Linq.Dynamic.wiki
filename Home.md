@@ -38,7 +38,7 @@ We have created four sets of samples for you that are designed to help you learn
 * ObjectDumper: A utility for writing the output from a LINQ query to the screen in text mode.
 * NorthwindMapping: Contains the ORM mapping created by the LINQ to SQL designer for the Northwind database that ships with these samples. It is used by DynamicQuery and WinFormsDataBinding.
 * Whitepapers: The following papers are stored in this directory in Word format:
-* * LINQ Project Overview
-* * LINQ to SQL Overview for C# and VB
-* * Standard Query Operators
-* * LINQ to XML Overview
+    * LINQ Project Overview
+    * LINQ to SQL Overview for C# and VB
+    * Standard Query Operators
+    * LINQ to XML Overview
