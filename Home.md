@@ -17,3 +17,28 @@ We have created four sets of samples for you that are designed to help you learn
 * WinFormsDataBinding: Learn how to display LINQ queries with grids in a Windows form. It includes a one to many query example.
 * XQuery: Another simple LINQ to XML sample query. This sample shows the minimal code necessary to write a LINQ to XML query
 * LinqToXmlDataBinding: Bind LINQ to XML code to WPF controls.
+
+## Advanced Samples
+
+* DynamicQuery: Code to create LINQ queries at run time.
+* Reflector: Use LINQ to right queries against the objects in your code using the Reflection APIs.
+* RSS: This sample acts as a tiny web server that aggregates several RSS feeds
+* SimpleLambdas:  Several examples of how to write and use lambda expressions.
+* WebServiceLinqProvider: A sample showing how to create a LINQ provider to query Terraserver, a web service offering geographical data.
+
+## Addins and Visualizers
+
+* ExpressionTreeVisualizer: Create a visualization of an Expression Tree.
+* QueryVisualizer: Allows LINQ to SQL developers to see the SQL for their query, and also to see the results of the query in a grid.
+* PasteXmlAsLinq: A Visual Studio addin that automatically converts XML markup to LINQ to XML code.  Note: Addins cannot be compiled or loaded within C# Express.
+
+## Libraries or Utilities
+
+* Data: Contains XML files and a modified copy of the Northwind database for use by several of the other samples.
+* ObjectDumper: A utility for writing the output from a LINQ query to the screen in text mode.
+* NorthwindMapping: Contains the ORM mapping created by the LINQ to SQL designer for the Northwind database that ships with these samples. It is used by DynamicQuery and WinFormsDataBinding.
+* Whitepapers: The following papers are stored in this directory in Word format:
+* * LINQ Project Overview
+* * LINQ to SQL Overview for C# and VB
+* * Standard Query Operators
+* * LINQ to XML Overview
