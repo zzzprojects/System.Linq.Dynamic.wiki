@@ -47,8 +47,7 @@ We have created four sets of samples for you that are designed to help you learn
 
 The default connect string for the samples should work without modification if you have SQL Server Express installed on your development machine. Here is an alternate connect string that you can modify for your own purposes if you are not using SQL Express but have SQL Server available. You will probably need to modify the word test wherever it appears in the sample connect string.
 
-string connString = 
-  "server=test;database=northwind;user id=test;password=test";
+    string connString = "server=test;database=northwind;user id=test;password=test";
 
 On some SQL Express installations, you may not have the rights to start a user instance. If you get an error message to that effect, try removing the clause ";user instance = true" from the connection string.
 
