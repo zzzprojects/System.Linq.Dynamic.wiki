@@ -10,7 +10,7 @@ We have created four sets of samples for you that are designed to help you learn
 
 ## Getting Started with LINQ
 
-* SampleQueries: This is the most important sample and contains about 500 examples of how to use each of the query operators in LINQ to Objects, LINQ to SQL, LINQ to XML and LINQ to DataSet.
+* [SampleQueries](../../tree/master/CSharpSamples/LinqSamples/SampleQueries): This is the most important sample and contains about 500 examples of how to use each of the query operators in LINQ to Objects, LINQ to SQL, LINQ to XML and LINQ to DataSet.
 * SimpleLinqToObjects: The hello world of the LINQ samples. This shows you how easy it is to do simple queries of in-memory objects using LINQ to Objects.
 * LinqToNorthwind: A basic example of how to use LINQ To SQL to query a database.
 * SimpleLinqToXml: Get started using LINQ to XML.
