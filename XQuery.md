@@ -1,0 +1,3 @@
+This program includes a simple LINQ to XML sample query. It shows the minimal code necessary to write a LINQ to XML query.
+
+A directory called data is included in this sample. The XML file that is queried is included in that directory.
