@@ -177,17 +177,19 @@ public static int Count(this IQueryable source);
 
 These methods correspond to their `System.Linq.Queryable` counterparts, except that they operate on `IQueryable` instead of `IQueryable<T>` and use strings instead of lambda expressions to express predicates, selectors, and orderings. `IQueryable` is the non-generic base interface for `IQueryable<T>`, so the methods can be used even when `T` isn’t known on beforehand, i.e. when the source of a query is dynamically determined. (Note that because a dynamic predicate or ordering does not affect the result type, generic overloads are provided for `Where` and `OrderBy` in order to preserve strong typing when possible.)
 
-The <span class="CodeFragment">predicate</span>, <span class="CodeFragment">selector</span>, <span class="CodeFragment">ordering</span>, <span class="SpellE"><span class="CodeFragment">keySelector</span></span>, and <span class="SpellE"><span class="CodeFragment">elementSelector</span></span> parameters are strings containing expressions written in the [expression language](#_Expression_Language). In the expression strings, the members of the [current instance](#_Current_Instance) are automatically in scope and the instance itself can be referenced using the keyword <span class="CodeFragment">it</span>.
+The `predicate`, `selector`, `ordering`, `keySelector`, and `elementSelector` parameters are strings containing expressions written in the [expression language](#expression-language). In the expression strings, the members of the [current instance](#current-instance) are automatically in scope and the instance itself can be referenced using the keyword `it`.
 
-The <span class="SpellE"><span class="CodeFragment">OrderBy</span></span> method permits a sequence of orderings to be specified, separated by commas. Each ordering may optionally be followed by <span class="SpellE"><span class="CodeFragment">asc</span></span> or <span class="CodeFragment">ascending</span> to indicate ascending <span class="GramE">order,</span> or <span class="SpellE"><span class="CodeFragment">desc</span></span> or <span class="CodeFragment">descending</span> to indicate descending order. The default order is ascending. The example
+The `OrderBy` method permits a sequence of orderings to be specified, separated by commas. Each ordering may optionally be followed by `asc` or `ascending` to indicate ascending order, or `desc` or `descending` to indicate descending order. The default order is ascending. The example
 
-<span class="SpellE"><span class="GramE">products.OrderBy</span></span><span class="GramE">(</span><span style="color:#A31515">"<span class="SpellE">Category.CategoryName</span>, <span class="SpellE">UnitPrice</span> descending"</span>);
+```csharp
+products.OrderBy("Category.CategoryName, UnitPrice descending");
+```
 
-<span class="GramE">orders</span> a sequence of products by ascending category name and, within each category, descending unit price.
+orders a sequence of products by ascending category name and, within each category, descending unit price.
 
 # The ParseException Class
 
-The Dynamic Expression API reports parsing errors using the <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic.ParseException</span></span> class. The <span class="CodeFragment">Position</span> property of the <span class="SpellE"><span class="CodeFragment">ParseException</span></span> class gives the character index in the expression string at which the parsing error occurred.
+The Dynamic Expression API reports parsing errors using the `System.Linq.Dynamic.ParseException` class. The `Position` property of the `ParseException` class gives the character index in the expression string at which the parsing error occurred.
 
 # Expression Language
 
