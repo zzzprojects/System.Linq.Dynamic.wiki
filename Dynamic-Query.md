@@ -10,42 +10,39 @@ Many of the LINQ samples require XML files and/or the version of the **Northwind
 
 Database applications frequently rely on “Dynamic SQL”—queries that are constructed at run-time through program logic. The LINQ infrastructure supports similar capabilities through dynamic construction of expression trees using the classes in the System.Linq.Expressions namespace. Expression trees are an appropriate abstraction for a variety of scenarios, but for others a string-based representation may be more convenient. The [Dynamic Expression API](#Dynamic-Expression-API) extends the core LINQ API with that capability. The API is located in the Dynamic.cs source file and provides
 
-*Dynamic parsing of strings to produce expression trees (the [ParseLambda](#The-ParseLambda-Methods) and [Parse](#The-Parse-Method) methods)
-*Dynamic creation of “Data Classes” (the [<span class="SpellE">CreateClass</span>](#_Dynamic_Class_Creation) methods), and
+* Dynamic parsing of strings to produce expression trees (the [ParseLambda](#The-ParseLambda-Methods) and [Parse](#The-Parse-Method) methods)
+* Dynamic creation of “Data Classes” (the [<span class="SpellE">CreateClass</span>](#_Dynamic_Class_Creation) methods)
+* Dynamic string-based querying through LINQ providers (the [IQueryable extension methods](#IQueryable-Extension-Methods)).
 
-<span style="font-family:
-Symbol">·</span><span style="font-size:7.0pt;line-height:115%;font-family:&quot;Times New Roman&quot;,&quot;serif&quot;">        </span> <span class="GramE">Dynamic</span> string-based querying through LINQ providers (the [IQueryable extension methods](#_IQueryable_Extension_Methods)).
+The Dynamic Expression API relies on a simple [expression language](#Expression-Language) for formulating expressions and queries in strings.
 
-The Dynamic Expression API relies on a simple [expression language](#_Expression_Language) for formulating expressions and queries in strings.
+## Dynamic Expression API
 
-# <a name="_Dynamic_Expression_API"></a><span style="mso-fareast-font-family:
-&quot;Times New Roman&quot;">Dynamic Expression API</span>
+The Dynamic Expression API is brought into scope by using (importing) the System.Linq.Dynamic namespace. Below is an example of applying the Dynamic Expression API to a LINQ to SQL data source.
 
-<a name="_The_ParseLambda_Methods"></a>The Dynamic Expression API is brought into scope by using (importing) the <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic</span></span> namespace. Below is an example of applying the Dynamic Expression API to a LINQ to SQL data source.
-
-<span class="SpellE"><span class="GramE"><span style="color:blue">var</span></span></span> query =  
-    <span class="SpellE">db.Customers</span>.  
-    <span class="GramE">Where(</span><span style="color:#A31515">"City = @0 and <span class="SpellE">Orders.Count</span> >= @1"</span>, <span style="color:#A31515">"London"</span>, 10).  
-    <span class="SpellE"><span class="GramE">OrderBy</span></span><span class="GramE">(</span><span style="color:#A31515">"<span class="SpellE">CompanyName</span>"</span>).  
-    <span class="GramE">Select(</span><span style="color:#A31515">"new(<span class="SpellE">CompanyName</span> as Name, Phone)"</span>);
+    var query =  
+        db.Customers.  
+            Where("City = @0 and Orders.Count >= @1", "London", 10).  
+            OrderBy("CompanyName").  
+            Select("new(CompanyName as Name, Phone)");
 
 Note that expressions in the query are strings that could have been dynamically constructed at run-time.
 
-## <span style="mso-fareast-font-family:&quot;Times New Roman&quot;">The <span class="SpellE">ParseLambda</span> Methods</span>
+## The ParseLambda Methods
 
-The <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic.DynamicExpression</span></span> class defines the following overloaded <span class="SpellE"><span class="CodeFragment">ParseLambda</span></span> methods for dynamically parsing and creating lambda expressions.
+The System.Linq.Dynamic.DynamicExpression class defines the following overloaded ParseLambda methods for dynamically parsing and creating lambda expressions.
 
-<a name="ParseLambda1"></a><span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span class="SpellE"><span style="color:#2B91AF">LambdaExpression</span></span> <span class="SpellE">ParseLambda</span>(  
-    <span class="SpellE"><span style="color:#2B91AF">ParameterExpression</span></span>[] parameters, <span style="color:#2B91AF">Type</span> <span class="SpellE">resultType</span>,  
-    <span style="color:blue">string</span> expression, <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+    public static LambdaExpression ParseLambda(  
+        ParameterExpression[] parameters, Type resultType,  
+        string expression, params object[] values);
 
-<a name="ParseLambda2"></a><span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span class="SpellE"><span style="color:#2B91AF">LambdaExpression</span></span> <span class="SpellE">ParseLambda</span>(  
-    <span style="color:#2B91AF">Type</span> <span class="SpellE">argumentType</span>, <span style="color:#2B91AF">Type</span> <span class="SpellE">resultType</span>,  
-    <span style="color:blue">string</span> expression, <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+    public static LambdaExpression ParseLambda(  
+        Type argumentType, Type resultType,  
+        string expression, params object[] values);
 
-<a name="ParseLambda3"></a><span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">Expression</span><<span class="SpellE"><span style="color:#2B91AF">Func</span></span><<span class="SpellE">TArgument</span>, <span class="SpellE">TResult</span>>>  
-    <span class="SpellE">ParseLambda</span><<span class="SpellE">TArgument</span>, <span class="SpellE">TResult</span>>(  
-        <span style="color:blue">string</span> expression, <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+    public static Expression  
+        ParseLambda(  
+        string expression, params object[] values);
 
 The [first](#ParseLambda1) <span class="SpellE"><span class="CodeFragment">ParseLambda</span></span> overload parses a lambda expression with the given <span class="CodeFragment">parameters</span> and <span class="CodeFragment">expression</span> body and returns an <span class="CodeFragment">Expression<<span class="SpellE">Func</span><…>></span> instance representing the result. If the <span class="SpellE"><span class="CodeFragment">resultType</span></span> parameter is non-null it specifies the required result type for the expression. The <span class="CodeFragment">values</span> parameter supplies zero or more [substitution values](#_Substitution_Values) that may be referenced in the expression.
 
