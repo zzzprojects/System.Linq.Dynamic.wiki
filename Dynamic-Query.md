@@ -48,7 +48,7 @@ public static Expression
 	string expression, params object[] values);
 ```
 
-The [first](#ParseLambda1) ParseLambda overload parses a lambda expression with the given parameters and expression body and returns an Expression instance representing the result. If the resultType parameter is non-null it specifies the required result type for the expression. The values parameter supplies zero or more [substitution values](#_Substitution_Values) that may be referenced in the expression.
+The [first](#ParseLambda1) ParseLambda overload parses a lambda expression with the given parameters and expression body and returns an Expression instance representing the result. If the resultType parameter is non-null it specifies the required result type for the expression. The values parameter supplies zero or more [substitution values](#substitution-Values) that may be referenced in the expression.
 
 ###The example
 
@@ -70,7 +70,7 @@ the parsing operation will include an [implicit conversion](#_Conversions) to th
 
 The [second](#ParseLambda2) ParseLambda overload parses a lambda expression with a single unnamed parameter of a specified argumentType. This method corresponds to calling the first ParseLambda overload with a parameters argument containing a single ParameterExpression with an empty or null Name property.
 
-­When parsing a lambda expression with a single unnamed parameter, the members of the unnamed parameter are automatically in scope in the expression string, and the [current instance](#_Current_Instance) given by the unnamed parameter can be referenced in whole using the keyword `it`. The example
+­When parsing a lambda expression with a single unnamed parameter, the members of the unnamed parameter are automatically in scope in the expression string, and the [current instance](#current-instance) given by the unnamed parameter can be referenced in whole using the keyword `it`. The example
 
 ```csharp
 LambdaExpression e = DynamicExpression.ParseLambda(  
@@ -81,32 +81,38 @@ LambdaExpression e = DynamicExpression.ParseLambda(
 
 creates and assigns an Expression instance to e. Note that City and Orders are members of Customer that are automatically in scope. Also note the use of [substitution values](#_Substitution_Values) to supply the constant values "London" and 10.
 
-The [third](#ParseLambda3) <span class="SpellE"><span class="CodeFragment">ParseLambda</span></span> overload is a <span class="SpellE">genericly</span> typed version of the second overload. The example below produces the same <span class="CodeFragment">Expression<<span class="SpellE">Func</span><Customer, <span class="SpellE">bool</span>>></span> instance as the example above, but is statically typed to that exact type.
+The [third](#ParseLambda3) ParseLambda overload is a genericly typed version of the second overload. The example below produces the same Expression instance as the example above, but is statically typed to that exact type.
 
-<span style="color:#2B91AF">Expression</span><<span class="SpellE"><span style="color:#2B91AF">Func</span></span><<span style="color:#2B91AF">Customer</span>, <span class="SpellE"><span style="color:blue">bool</span></span>>> e =  
-    <span class="SpellE"><span style="color:#2B91AF">DynamicExpression</span>.ParseLambda</span><<span style="color:#2B91AF">Customer</span>, <span class="SpellE"><span style="color:blue">bool</span></span><span class="GramE">>(</span>  
-        <span style="color:#A31515">"City = @0 and <span class="SpellE">Orders.Count</span> >= @1"</span>,  
-        <span style="color:#A31515">"London"</span>, 10);
+```csharp
+Expression e =  
+    DynamicExpression.ParseLambda(  
+        "City = @0 and Orders.Count >= @1",  
+        "London", 10);
+```
 
-## <a name="_The_Parse_Method"></a><span style="mso-fareast-font-family:&quot;Times New Roman&quot;">The Parse Method</span>
+## The Parse Method
 
-The <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic.DynamicExpression</span></span> class defines the following method for parsing and creating expression tree fragments.
+The `System.Linq.Dynamic.DynamicExpression` class defines the following method for parsing and creating expression tree fragments.
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">Expression</span> Parse(<span style="color:#2B91AF">Type</span> <span class="SpellE">resultType</span>, <span style="color:blue">string</span> expression,  
-    <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+```csharp
+public static Expression Parse(Type resultType, string expression,  
+    params object[] values);
+```
 
-The Parse method parses the given <span class="CodeFragment">expression</span> and returns an expression tree. If the <span class="SpellE"><span class="CodeFragment">resultType</span></span> parameter is non-null it specifies the required result type of the expression. The <span class="CodeFragment">values</span> parameter supplies zero or more [substitution values](#_Substitution_Values) that may be referenced in the expression.
+The Parse method parses the given expression and returns an expression tree. If the `resultType` parameter is non-null it specifies the required result type of the expression. The values parameter supplies zero or more [substitution values](#substitution-values) that may be referenced in the expression.
 
-Unlike the <span class="SpellE"><span class="CodeFragment">ParseLambda</span></span> methods, the <span class="CodeFragment">Parse</span> method returns an “unbound” expression tree fragment. The following example uses <span class="GramE"><span class="CodeFragment">Parse</span></span> to produce the same result as a [previous example](#LambdaExample1):
+Unlike the `ParseLambda` methods, the `Parse` method returns an “unbound” expression tree fragment. The following example uses `Parse` to produce the same result as a [previous example](#LambdaExample1):
 
-<span class="SpellE"><span style="color:#2B91AF">ParameterExpression</span></span> x = <span class="SpellE"><span style="color:#2B91AF">Expression</span>.Parameter</span>(<span class="SpellE"><span style="color:blue">typeof</span></span>(<span class="SpellE"><span style="color:blue">int</span></span>), <span style="color:#A31515">"x"</span>);  
-<span class="SpellE"><span style="color:#2B91AF">ParameterExpression</span></span> y = <span class="SpellE"><span style="color:#2B91AF">Expression</span>.Parameter</span>(<span class="SpellE"><span style="color:blue">typeof</span></span>(<span class="SpellE"><span style="color:blue">int</span></span>), <span style="color:#A31515">"y"</span>);  
-<span style="color:#2B91AF">Dictionary</span><<span style="color:blue">string</span>, <span style="color:blue">object</span>> symbols = <span style="color:blue">new</span> <span style="color:#2B91AF">Dictionary</span><<span style="color:blue">string</span>, <span style="color:blue">object</span>>();  
-<span class="SpellE">symbols.Add</span>(<span style="color:#A31515">"x"</span>, x);  
-<span class="SpellE">symbols.Add</span>(<span style="color:#A31515">"y"</span>, y);  
-<span style="color:#2B91AF">Expression</span> body = <span class="SpellE"><span style="color:#2B91AF">DynamicExpression</span>.Parse</span>(<span style="color:blue">null</span>, <span style="color:#A31515">"(x + y) * 2"</span>, symbols);  
-<span class="SpellE"><span style="color:#2B91AF">LambdaExpression</span></span> e = <span class="SpellE"><span style="color:#2B91AF">Expression</span>.Lambda</span>(  
-    body, <span style="color:blue">new</span> <span class="SpellE"><span style="color:#2B91AF">ParameterExpression</span></span>[] { x, y });
+```csharp
+ParameterExpression x = Expression.Parameter(typeof(int), "x");  
+ParameterExpression y = Expression.Parameter(typeof(int), "y");  
+Dictionary symbols = new Dictionary();  
+symbols.Add("x", x);  
+symbols.Add("y", y);  
+Expression body = DynamicExpression.Parse(null, "(x + y) * 2", symbols);  
+LambdaExpression e = Expression.Lambda(  
+    body, new ParameterExpression[] { x, y });
+```
 
 Note the use of a <span class="CodeFragment">Dictionary<string, object></span> to provide a dictionary of named [substitution values](#_Substitution_Values) that can be referenced in the expression.
 
