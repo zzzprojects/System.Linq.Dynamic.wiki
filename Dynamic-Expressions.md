@@ -1,6 +1,4 @@
-#Dynamic Expressions
-
-##Dynamic Expressions and Queries in LINQ
+#Dynamic Expressions and Queries in LINQ
 
 Database applications frequently rely on “Dynamic SQL”—queries that are constructed at run-time through program logic. The LINQ infrastructure supports similar capabilities through dynamic construction of expression trees using the classes in the System.Linq.Expressions namespace. Expression trees are an appropriate abstraction for a variety of scenarios, but for others a string-based representation may be more convenient. The [Dynamic Expression API](#Dynamic-Expression-API) extends the core LINQ API with that capability. The API is located in the Dynamic.cs source file and provides
 
@@ -10,7 +8,7 @@ Database applications frequently rely on “Dynamic SQL”—queries that are co
 
 The Dynamic Expression API relies on a simple [expression language](#Expression-Language) for formulating expressions and queries in strings.
 
-## Dynamic Expression API
+# Dynamic Expression API
 
 The Dynamic Expression API is brought into scope by using (importing) the System.Linq.Dynamic namespace. Below is an example of applying the Dynamic Expression API to a LINQ to SQL data source.
 
@@ -24,7 +22,7 @@ var query =
 
 Note that expressions in the query are strings that could have been dynamically constructed at run-time.
 
-## The ParseLambda Methods
+# The ParseLambda Methods
 
 The System.Linq.Dynamic.DynamicExpression class defines the following overloaded ParseLambda methods for dynamically parsing and creating lambda expressions.
 
@@ -44,7 +42,7 @@ public static Expression
 
 The [first](#ParseLambda1) ParseLambda overload parses a lambda expression with the given parameters and expression body and returns an Expression instance representing the result. If the resultType parameter is non-null it specifies the required result type for the expression. The values parameter supplies zero or more [substitution values](#substitution-Values) that may be referenced in the expression.
 
-###The example
+##The example
 
 ```csharp
 ParameterExpression x = Expression.Parameter(typeof(int), "x");  
@@ -84,7 +82,7 @@ Expression e =
         "London", 10);
 ```
 
-## The Parse Method
+# The Parse Method
 
 The `System.Linq.Dynamic.DynamicExpression` class defines the following method for parsing and creating expression tree fragments.
 
@@ -110,7 +108,7 @@ LambdaExpression e = Expression.Lambda(
 
 Note the use of a `Dictionary<string, object>` to provide a dictionary of named [substitution values](#substitution-values) that can be referenced in the expression.
 
-## Substitution Values
+# Substitution Values
 
 Several methods in the Dynamic Expression API permit *substitution values* to be specified through a parameter array. Substitution values are referenced in an expression using [identifiers](#identifiers) of the form `@x`, where `x` is an index into the parameter array. The last element of the parameter array may be an object that implements `IDictionary<string, object>`. If so, this dictionary is used to map identifiers to substitution values during parsing.
 
@@ -120,7 +118,7 @@ An identifier that references a substitution value is processed as follows:
 * Otherwise, if the value is of type `System.Linq.Expressions.Expression`, the given expression is substituted for the identifier.
 * Otherwise, the `Expression.Constant` method is used to create a constant expression from the value which is then substituted for the identifier.
 
-## Dynamic Data Classes
+# Dynamic Data Classes
 
 A data class is a class that contains only data members. The `System.Linq.Dynamic.DynamicExpression` class defines the following methods for dynamically creating data classes.
 
@@ -151,7 +149,7 @@ t.GetProperty("Birthday").SetValue(obj, new DateTime(1879, 3, 14), null);
 Console.WriteLine(obj);
 ```
 
-## IQueryable Extension Methods
+# IQueryable Extension Methods
 
 The <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic.DynamicQueryable</span></span> class implements the following extension methods for dynamically querying objects that implement the <span class="CodeFragment">IQueryable<T></span> interface.
 
@@ -191,12 +189,11 @@ The <span class="SpellE"><span class="CodeFragment">OrderBy</span></span> method
 
 <span class="GramE">orders</span> a sequence of products by ascending category name and, within each category, descending unit price.
 
-## <span style="mso-fareast-font-family:&quot;Times New Roman&quot;">The <span class="SpellE">ParseException</span> Class</span>
+# The ParseException Class
 
 The Dynamic Expression API reports parsing errors using the <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic.ParseException</span></span> class. The <span class="CodeFragment">Position</span> property of the <span class="SpellE"><span class="CodeFragment">ParseException</span></span> class gives the character index in the expression string at which the parsing error occurred.
 
-# <a name="_Expression_Language"></a><span style="mso-fareast-font-family:
-&quot;Times New Roman&quot;">Expression Language</span>
+# Expression Language
 
 The expression language implemented by the Dynamic Expression API provides a simple and convenient way of writing expressions that can be parsed into LINQ expression trees. The language supports most of the constructs of expression trees, but it is by no means a complete query or programming language. In particular, the expression language does not support statements or declarations.
 
