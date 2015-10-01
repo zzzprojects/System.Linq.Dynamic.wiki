@@ -1,6 +1,6 @@
 This sample shows a technique for composing LINQ statements on the fly, dynamically, at run time. Please see the **[Dynamic Expressions](#Dynamic-Expressions)** section below.
 
-See the [Connectivity](../Connectivity.html) note found in the root directory for the samples project if you are have trouble running the database samples.
+See the [Connectivity](../wiki#linq-samples-database-connectivity-issues) note found in the root directory for the samples project if you are have trouble running the database samples.
 
 Many of the LINQ samples require XML files and/or the version of the **Northwind** sample database that is located in the **Data** directory. By default the **Data** directory appears under the same parent folder as the other LINQ samples; therefore the path for the XML files and database file should be resolved automatically. Many of the sample files also require the **ObjectDumper** project.
 
@@ -52,28 +52,34 @@ The [first](#ParseLambda1) ParseLambda overload parses a lambda expression with 
 
 ###The example
 
+```csharp
 ParameterExpression x = Expression.Parameter(typeof(int), "x");  
 ParameterExpression y = Expression.Parameter(typeof(int), "y");  
 LambdaExpression e = DynamicExpression.ParseLambda(  
     new ParameterExpression[] { x, y }, null, "(x + y) * 2");
+```
 
-creates and assigns an Expression instance to e representing the expression (x + y) * 2. If a required result type is specified, as in
+creates and assigns an `Expression<Func<int, int, int>>` instance to e representing the expression `(x + y) * 2`. If a required result type is specified, as in
 
+```csharp
 LambdaExpression e = DynamicExpression.ParseLambda(  
     new ParameterExpression[] { x, y }, typeof(double), "(x + y) * 2");
+```
 
 the parsing operation will include an [implicit conversion](#_Conversions) to the given result type, in this case yielding an Expression instance.
 
-The [second](#ParseLambda2) <span class="SpellE"><span class="CodeFragment">ParseLambda</span></span> overload parses a lambda expression with a single unnamed parameter of a specified <span class="SpellE"><span class="CodeFragment">argumentType</span></span>. This method corresponds to calling the first <span class="SpellE">ParseLambda</span> overload with a <span class="CodeFragment">parameters</span> argument containing a single <span class="SpellE"><span class="CodeFragment">ParameterExpression</span></span> with an empty or null <span class="CodeFragment">Name</span> property.
+The [second](#ParseLambda2) ParseLambda overload parses a lambda expression with a single unnamed parameter of a specified argumentType. This method corresponds to calling the first ParseLambda overload with a parameters argument containing a single ParameterExpression with an empty or null Name property.
 
-­When parsing a lambda expression with a single unnamed parameter, the members of the unnamed parameter are automatically in scope in the expression string, and the [current instance](#_Current_Instance) given by the unnamed parameter can be referenced in whole using the keyword <span class="CodeFragment">it</span>. The example
+­When parsing a lambda expression with a single unnamed parameter, the members of the unnamed parameter are automatically in scope in the expression string, and the [current instance](#_Current_Instance) given by the unnamed parameter can be referenced in whole using the keyword `it`. The example
 
-<span class="SpellE"><span style="color:#2B91AF">LambdaExpression</span></span> e = <span class="SpellE"><span class="GramE"><span style="color:#2B91AF">DynamicExpression</span>.ParseLambda</span></span><span class="GramE">(</span>  
-    <span class="SpellE"><span style="color:blue">typeof</span></span>(<span style="color:#2B91AF">Customer</span>), <span class="SpellE"><span style="color:blue">typeof</span></span>(<span class="SpellE"><span style="color:blue">bool</span></span>),  
-    <span style="color:#A31515">"City = @0 and <span class="SpellE">Orders.Count</span> >= @1"</span>,  
-    <span style="color:#A31515">"London"</span>, 10);
+```csharp
+LambdaExpression e = DynamicExpression.ParseLambda(  
+    typeof(Customer), typeof(bool),  
+    "City = @0 and Orders.Count >= @1",  
+    "London", 10);
+```
 
-<span class="GramE">creates</span> and assigns an <span class="CodeFragment">Expression<<span class="SpellE">Func</span><Customer, <span class="SpellE">bool</span>>></span> instance to <span class="CodeFragment">e</span>. Note that <span class="CodeFragment">City</span> and <span class="CodeFragment">Orders</span> are members of <span class="CodeFragment">Customer</span> that are automatically in scope. Also note the use of [substitution values](#_Substitution_Values) to supply the constant values <span class="CodeFragment">"London"</span> and <span class="CodeFragment">10</span>.
+creates and assigns an Expression instance to e. Note that City and Orders are members of Customer that are automatically in scope. Also note the use of [substitution values](#_Substitution_Values) to supply the constant values "London" and 10.
 
 The [third](#ParseLambda3) <span class="SpellE"><span class="CodeFragment">ParseLambda</span></span> overload is a <span class="SpellE">genericly</span> typed version of the second overload. The example below produces the same <span class="CodeFragment">Expression<<span class="SpellE">Func</span><Customer, <span class="SpellE">bool</span>>></span> instance as the example above, but is statically typed to that exact type.
 
