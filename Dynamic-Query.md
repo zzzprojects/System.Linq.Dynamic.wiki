@@ -48,21 +48,21 @@ public static Expression
 	string expression, params object[] values);
 ```
 
-The [first](#ParseLambda1) <span class="SpellE"><span class="CodeFragment">ParseLambda</span></span> overload parses a lambda expression with the given <span class="CodeFragment">parameters</span> and <span class="CodeFragment">expression</span> body and returns an <span class="CodeFragment">Expression<<span class="SpellE">Func</span><…>></span> instance representing the result. If the <span class="SpellE"><span class="CodeFragment">resultType</span></span> parameter is non-null it specifies the required result type for the expression. The <span class="CodeFragment">values</span> parameter supplies zero or more [substitution values](#_Substitution_Values) that may be referenced in the expression.
+The [first](#ParseLambda1) ParseLambda overload parses a lambda expression with the given parameters and expression body and returns an Expression instance representing the result. If the resultType parameter is non-null it specifies the required result type for the expression. The values parameter supplies zero or more [substitution values](#_Substitution_Values) that may be referenced in the expression.
 
-<a name="LambdaExample1"></a>The example
+###The example
 
-<span class="SpellE"><span style="color:#2B91AF">ParameterExpression</span></span> x = <span class="SpellE"><span style="color:#2B91AF">Expression</span>.Parameter</span>(<span class="SpellE"><span style="color:blue">typeof</span></span>(<span class="SpellE"><span style="color:blue">int</span></span>), <span style="color:#A31515">"x"</span>);  
-<span class="SpellE"><span style="color:#2B91AF">ParameterExpression</span></span> y = <span class="SpellE"><span style="color:#2B91AF">Expression</span>.Parameter</span>(<span class="SpellE"><span style="color:blue">typeof</span></span>(<span class="SpellE"><span style="color:blue">int</span></span>), <span style="color:#A31515">"y"</span>);  
-<span class="SpellE"><span style="color:#2B91AF">LambdaExpression</span></span> e = <span class="SpellE"><span style="color:#2B91AF">DynamicExpression</span>.ParseLambda</span>(  
-    <span style="color:blue">new</span> <span class="SpellE"><span style="color:#2B91AF">ParameterExpression</span></span>[] { x, y }, <span style="color:blue">null</span>, <span style="color:#A31515">"(x + y) * 2"</span>);
+ParameterExpression x = Expression.Parameter(typeof(int), "x");  
+ParameterExpression y = Expression.Parameter(typeof(int), "y");  
+LambdaExpression e = DynamicExpression.ParseLambda(  
+    new ParameterExpression[] { x, y }, null, "(x + y) * 2");
 
-<span class="GramE">creates</span> and assigns an <span class="CodeFragment">Expression<<span class="SpellE">Func</span><<span class="SpellE">int</span>, <span class="SpellE">int</span>, <span class="SpellE">int</span>>></span> instance to <span class="CodeFragment">e</span> representing the expression <span class="CodeFragment">(x</span> <span class="CodeFragment">+</span> <span class="CodeFragment">y)</span> <span class="CodeFragment">*</span> <span class="CodeFragment">2</span>. If a required result type is specified, as in
+creates and assigns an Expression instance to e representing the expression (x + y) * 2. If a required result type is specified, as in
 
-<span class="SpellE"><span style="color:#2B91AF">LambdaExpression</span></span> e = <span class="SpellE"><span class="GramE"><span style="color:#2B91AF">DynamicExpression</span>.ParseLambda</span></span><span class="GramE">(</span>  
-    <span style="color:blue">new</span> <span class="SpellE"><span style="color:#2B91AF">ParameterExpression</span></span>[] { x, y }, <span class="SpellE"><span style="color:blue">typeof</span></span>(<span style="color:blue">double</span>), <span style="color:#A31515">"(x + y) * 2"</span>);
+LambdaExpression e = DynamicExpression.ParseLambda(  
+    new ParameterExpression[] { x, y }, typeof(double), "(x + y) * 2");
 
-<span class="GramE">the</span> parsing operation will include an [implicit conversion](#_Conversions) to the given result type, in this case yielding an <span class="CodeFragment">Expression<<span class="SpellE">Func</span><<span class="SpellE">int</span>, <span class="SpellE">int</span>, double>></span> instance.
+the parsing operation will include an [implicit conversion](#_Conversions) to the given result type, in this case yielding an Expression instance.
 
 The [second](#ParseLambda2) <span class="SpellE"><span class="CodeFragment">ParseLambda</span></span> overload parses a lambda expression with a single unnamed parameter of a specified <span class="SpellE"><span class="CodeFragment">argumentType</span></span>. This method corresponds to calling the first <span class="SpellE">ParseLambda</span> overload with a <span class="CodeFragment">parameters</span> argument containing a single <span class="SpellE"><span class="CodeFragment">ParameterExpression</span></span> with an empty or null <span class="CodeFragment">Name</span> property.
 
