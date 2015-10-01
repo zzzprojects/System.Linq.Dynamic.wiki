@@ -114,53 +114,50 @@ LambdaExpression e = Expression.Lambda(
     body, new ParameterExpression[] { x, y });
 ```
 
-Note the use of a <span class="CodeFragment">Dictionary<string, object></span> to provide a dictionary of named [substitution values](#_Substitution_Values) that can be referenced in the expression.
+Note the use of a `Dictionary<string, object>` to provide a dictionary of named [substitution values](#substitution-values) that can be referenced in the expression.
 
-## <a name="_Substitution_Values"></a><span style="mso-fareast-font-family:
-&quot;Times New Roman&quot;">Substitution Values</span>
+## Substitution Values
 
-Several methods in the Dynamic Expression API permit _<span style="font-family:&quot;Calibri&quot;,&quot;sans-serif&quot;">substitution values</span>_ to be specified through a parameter array. Substitution values are referenced in an expression using [identifiers](#_Identifiers) of the form <span class="CodeFragment">@x</span>, where <span class="CodeFragment">x</span> is an index into the parameter array. The last element of the parameter array may be an object that implements <span class="SpellE"><span class="CodeFragment">IDictionary</span></span><span class="CodeFragment"><string, object></span>. If so, this dictionary is used to map identifiers to substitution values during parsing.
+Several methods in the Dynamic Expression API permit *substitution values* to be specified through a parameter array. Substitution values are referenced in an expression using [identifiers](#identifiers) of the form `@x`, where `x` is an index into the parameter array. The last element of the parameter array may be an object that implements `IDictionary<string, object>`. If so, this dictionary is used to map identifiers to substitution values during parsing.
 
 An identifier that references a substitution value is processed as follows:
 
-<span style="font-family:
-Symbol">·</span><span style="font-size:7.0pt;line-height:115%;font-family:&quot;Times New Roman&quot;,&quot;serif&quot;">        </span> <span class="GramE">If</span> the value is of type <span class="SpellE"><span class="CodeFragment">System.Linq.Expressions.LambdaExpression</span></span>, the identifier must occur as part of a [dynamic lambda invocation](#_Dynamic_Expression_Invocation). This allows composition of dynamic lambda expressions.
+* If the value is of type `System.Linq.Expressions.LambdaExpression`, the identifier must occur as part of a [dynamic lambda invocation](#dynamic-expression-invocation). This allows composition of dynamic lambda expressions.
+* Otherwise, if the value is of type `System.Linq.Expressions.Expression`, the given expression is substituted for the identifier.
+* Otherwise, the `Expression.Constant` method is used to create a constant expression from the value which is then substituted for the identifier.
 
-<span style="font-family:
-Symbol">·</span><span style="font-size:7.0pt;line-height:115%;font-family:&quot;Times New Roman&quot;,&quot;serif&quot;">        </span> Otherwise, if the value is of type <span class="SpellE"><span class="CodeFragment">System.Linq.Expressions.Expression</span></span>, the given expression is substituted for the identifier.
+## Dynamic Data Classes
 
-<span style="font-family:
-Symbol">·</span><span style="font-size:7.0pt;line-height:115%;font-family:&quot;Times New Roman&quot;,&quot;serif&quot;">        </span> Otherwise, the <span class="SpellE"><span class="CodeFragment">Expression.Constant</span></span> <span class="CodeFragment"></span> method is used to create a constant expression from the value which is then substituted for the identifier.
+A data class is a class that contains only data members. The `System.Linq.Dynamic.DynamicExpression` class defines the following methods for dynamically creating data classes.
 
-## <a name="_Dynamic_Class_Creation"></a><a name="_Dynamic_Data_Classes"></a><span style="mso-fareast-font-family:&quot;Times New Roman&quot;">Dynamic Data Classes</span>
+```csharp
+public static Type CreateClass(params DynamicProperty[] properties);
 
-A data class is a class that contains only data members. The <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic.DynamicExpression</span></span> class defines the following methods for dynamically creating data classes.
+public static Type CreateClass(IEnumerable properties);
+```
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">Type</span> <span class="SpellE">CreateClass</span>(<span class="SpellE"><span style="color:blue">params</span></span> <span class="SpellE"><span style="color:#2B91AF">DynamicProperty</span></span>[] properties);
+The `CreateClass` method creates a new data class with a given set of public properties and returns the `System.Type` object for the newly created class. If a data class with an identical sequence of properties has already been created, the `System.Type` object for this class is returned.
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">Type</span> <span class="SpellE">CreateClass</span>(<span class="SpellE"><span style="color:#2B91AF">IEnumerable</span></span><<span class="SpellE"><span style="color:#2B91AF">DynamicProperty</span></span>> properties);
+Data classes implement private instance variables and read/write property accessors for the specified properties. Data classes also override the `Equals` and `GetHashCode` members to implement by-value equality.
 
-The <span class="SpellE"><span class="CodeFragment">CreateClass</span></span> method creates a new data class with a given set of public properties and returns the <span class="SpellE"><span class="CodeFragment">System.Type</span></span> object for the newly created class. If a data class with an identical sequence of properties has already been created, the <span class="SpellE"><span class="CodeFragment">System.Type</span></span> object for this class is returned.
+Data classes are created in an in-memory assembly in the current application domain. All data classes inherit from `System.Linq.Dynamic.DynamicClass` and are given automatically generated names that should be considered private (the names will be unique within the application domain but not across multiple invocations of the application). Note that once created, a data class stays in memory for the lifetime of the current application domain. There is currently no way to unload a dynamically created data class.
 
-Data classes implement private instance variables and read/write property <span class="SpellE">accessors</span> for the specified properties. Data classes also override the <span class="CodeFragment">Equals</span> and <span class="SpellE"><span class="CodeFragment">GetHashCode</span></span> members to implement by-value equality.
+The dynamic expression parser uses the `CreateClass` methods to generate classes from [data object initializers](#anonymous-object-initializer). This feature in turn is often used with the dynamic `Select` method to create projections.
 
-Data classes are created in an in-memory assembly in the current application domain. All data classes inherit from <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic.DynamicClass</span></span> and are given automatically generated names that should be considered private (the names will be unique within the application domain but not across multiple invocations of the application). Note that once created, a data class stays in memory for the lifetime of the current application domain. There is currently no way to unload a dynamically created data class.
+The example below uses `CreateClass` to create a data class with two properties, `Name` and `Birthday`, and then uses .NET reflection to create an instance of the class and assign values to the properties.
 
-The dynamic expression parser uses the <span class="SpellE"><span class="CodeFragment">CreateClass</span></span> methods to generate classes from [data object initializers](#_Anonymous_Object_Initializer). This feature in turn is often used with the dynamic <span class="CodeFragment">Select</span> method to create projections.
+```csharp
+DynamicProperty[] props = new DynamicProperty[] {  
+    new DynamicProperty("Name", typeof(string)),  
+    new DynamicProperty("Birthday", typeof(DateTime)) };  
+Type type = DynamicExpression.CreateClass(props);  
+object obj = Activator.CreateInstance(type);  
+t.GetProperty("Name").SetValue(obj, "Albert", null);  
+t.GetProperty("Birthday").SetValue(obj, new DateTime(1879, 3, 14), null);  
+Console.WriteLine(obj);
+```
 
-The example below uses <span class="SpellE"><span class="CodeFragment">CreateClass</span></span> to create a data class with two properties, <span class="CodeFragment">Name</span> and <span class="CodeFragment">Birthday</span>, and then uses .NET reflection to create an instance of the class and assign values to the properties.
-
-<span class="SpellE"><span style="color:#2B91AF">DynamicProperty</span></span>[] props = <span style="color:blue">new</span> <span class="SpellE"><span style="color:#2B91AF">DynamicProperty</span></span>[] {  
-    <span style="color:blue">new</span> <span class="SpellE"><span style="color:#2B91AF">DynamicProperty</span></span>(<span style="color:#A31515">"Name"</span>, <span class="SpellE"><span style="color:blue">typeof</span></span>(<span style="color:blue">string</span>)),  
-    <span style="color:blue">new</span> <span class="SpellE"><span style="color:#2B91AF">DynamicProperty</span></span>(<span style="color:#A31515">"Birthday"</span>, <span class="SpellE"><span style="color:blue">typeof</span></span>(<span class="SpellE"><span style="color:#2B91AF">DateTime</span></span>)) };  
-<span style="color:#2B91AF">Type</span> <span class="SpellE">type</span> = <span class="SpellE"><span style="color:#2B91AF">DynamicExpression</span>.CreateClass</span>(props);  
-<span style="color:blue">object</span> <span class="SpellE">obj</span> = <span class="SpellE"><span style="color:#2B91AF">Activator</span>.CreateInstance</span>(type);  
-<span class="SpellE">t.GetProperty</span>(<span style="color:#A31515">"Name"</span>).<span class="SpellE">SetValue</span>(<span class="SpellE">obj</span>, <span style="color:#A31515">"Albert"</span>, <span style="color:blue">null</span>);  
-<span class="SpellE">t.GetProperty</span>(<span style="color:#A31515">"Birthday"</span>).<span class="SpellE">SetValue</span>(<span class="SpellE">obj</span>, <span style="color:blue">new</span> <span class="SpellE"><span style="color:#2B91AF">DateTime</span></span>(1879, 3, 14), <span style="color:blue">null</span>);  
-<span class="SpellE"><span style="color:#2B91AF">Console</span>.WriteLine</span>(<span class="SpellE">obj</span>);
-
-## <a name="_IQueryable_Extension_Methods"></a><span style="mso-fareast-font-family:
-&quot;Times New Roman&quot;">IQueryable Extension Methods</span>
+## IQueryable Extension Methods
 
 The <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic.DynamicQueryable</span></span> class implements the following extension methods for dynamically querying objects that implement the <span class="CodeFragment">IQueryable<T></span> interface.
 
