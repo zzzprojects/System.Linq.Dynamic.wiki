@@ -20,11 +20,13 @@ The Dynamic Expression API relies on a simple [expression language](#Expression-
 
 The Dynamic Expression API is brought into scope by using (importing) the System.Linq.Dynamic namespace. Below is an example of applying the Dynamic Expression API to a LINQ to SQL data source.
 
-    var query =  
-        db.Customers.  
-            Where("City = @0 and Orders.Count >= @1", "London", 10).  
-            OrderBy("CompanyName").  
-            Select("new(CompanyName as Name, Phone)");
+```csharp
+var query =  
+	db.Customers.  
+		Where("City = @0 and Orders.Count >= @1", "London", 10).  
+		OrderBy("CompanyName").  
+		Select("new(CompanyName as Name, Phone)");
+```
 
 Note that expressions in the query are strings that could have been dynamically constructed at run-time.
 
@@ -32,17 +34,19 @@ Note that expressions in the query are strings that could have been dynamically 
 
 The System.Linq.Dynamic.DynamicExpression class defines the following overloaded ParseLambda methods for dynamically parsing and creating lambda expressions.
 
-    public static LambdaExpression ParseLambda(  
-        ParameterExpression[] parameters, Type resultType,  
-        string expression, params object[] values);
+```csharp
+public static LambdaExpression ParseLambda(  
+	ParameterExpression[] parameters, Type resultType,  
+	string expression, params object[] values);
 
-    public static LambdaExpression ParseLambda(  
-        Type argumentType, Type resultType,  
-        string expression, params object[] values);
+public static LambdaExpression ParseLambda(  
+	Type argumentType, Type resultType,  
+	string expression, params object[] values);
 
-    public static Expression  
-        ParseLambda(  
-        string expression, params object[] values);
+public static Expression  
+	ParseLambda(  
+	string expression, params object[] values);
+```
 
 The [first](#ParseLambda1) <span class="SpellE"><span class="CodeFragment">ParseLambda</span></span> overload parses a lambda expression with the given <span class="CodeFragment">parameters</span> and <span class="CodeFragment">expression</span> body and returns an <span class="CodeFragment">Expression<<span class="SpellE">Func</span><…>></span> instance representing the result. If the <span class="SpellE"><span class="CodeFragment">resultType</span></span> parameter is non-null it specifies the required result type for the expression. The <span class="CodeFragment">values</span> parameter supplies zero or more [substitution values](#_Substitution_Values) that may be referenced in the expression.
 
