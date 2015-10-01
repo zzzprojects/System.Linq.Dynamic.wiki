@@ -1,4 +1,4 @@
-This sample shows a technique for composing LINQ statements on the fly, dynamically, at run time. Please see the **[Dynamic Expressions](#Dynamic-Expressions)** section below.
+This sample shows a technique for composing LINQ statements on the fly, dynamically, at run time. Please see the **[Dynamic Expressions](#dynamic-expressions)** section below.
 
 See the [Connectivity](../wiki#linq-samples-database-connectivity-issues) note found in the root directory for the samples project if you are have trouble running the database samples.
 
