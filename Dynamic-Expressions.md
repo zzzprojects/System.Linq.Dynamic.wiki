@@ -151,35 +151,31 @@ Console.WriteLine(obj);
 
 # IQueryable Extension Methods
 
-The <span class="SpellE"><span class="CodeFragment">System.Linq.Dynamic.DynamicQueryable</span></span> class implements the following extension methods for dynamically querying objects that implement the <span class="CodeFragment">IQueryable<T></span> interface.
+The `System.Linq.Dynamic.DynamicQueryable` class implements the following extension methods for dynamically querying objects that implement the `IQueryable<T>` interface.
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">IQueryable</span> Where(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span> source,  
-    <span style="color:blue">string</span> predicate, <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+```csharp
+public static IQueryable Where(this IQueryable source, string predicate, params object[] values);
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">IQueryable</span><T> Where<T>(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span><T> source,  
-    <span style="color:blue">string</span> predicate, <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+public static IQueryable Where(this IQueryable source, string predicate, params object[] values);
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">IQueryable</span> Select(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span> source,  
-    <span style="color:blue">string</span> selector, <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+public static IQueryable Select(this IQueryable source, string selector, params object[] values);
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">IQueryable</span> <span class="SpellE">OrderBy</span>(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span> source,  
-    <span style="color:blue">string</span> ordering, <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+public static IQueryable OrderBy(this IQueryable source, string ordering, params object[] values);
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">IQueryable</span><T> <span class="SpellE">OrderBy</span><T>(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span><T> source,  
-    <span style="color:blue">string</span> ordering, <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+public static IQueryable OrderBy(this IQueryable source, string ordering, params object[] values);
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">IQueryable</span> Take(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span> source, <span class="SpellE"><span style="color:blue">int</span></span> count);
+public static IQueryable Take(this IQueryable source, int count);
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">IQueryable</span> Skip(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span> source, <span class="SpellE"><span style="color:blue">int</span></span> count);
+public static IQueryable Skip(this IQueryable source, int count);
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span style="color:#2B91AF">IQueryable</span> <span class="SpellE">GroupBy</span>(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span> source,  
-    <span style="color:blue">string</span> <span class="SpellE">keySelector</span>, <span style="color:blue">string</span> <span class="SpellE">elementSelector</span>, <span class="SpellE"><span style="color:blue">params</span></span> <span style="color:blue">object</span>[] values);
+public static IQueryable GroupBy(this IQueryable source, string keySelector, string elementSelector, params object[] values);
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span class="SpellE"><span style="color:blue">bool</span></span> Any(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span> source);
+public static bool Any(this IQueryable source);
 
-<span class="GramE"><span style="color:blue">public</span></span> <span style="color:blue">static</span> <span class="SpellE"><span style="color:blue">int</span></span> Count(<span style="color:blue">this</span> <span style="color:#2B91AF">IQueryable</span> source);
+public static int Count(this IQueryable source);
+```
 
-These methods correspond to their <span class="SpellE"><span class="CodeFragment">System.Linq.Queryable</span></span> counterparts, except that they operate on <span class="CodeFragment">IQueryable</span> instead of <span class="CodeFragment">IQueryable<T></span> and use strings instead of lambda expressions to express predicates, selectors, and orderings. <span class="CodeFragment">IQueryable</span> is the non-generic base interface for <span class="CodeFragment">IQueryable<T></span>, so the methods can be used even when <span class="CodeFragment">T</span> isn’t known on beforehand, i.e. when the source of a query is dynamically determined. (Note that because a dynamic predicate or ordering does not affect the result type, generic overloads are provided for <span class="CodeFragment">Where</span> and <span class="SpellE"><span class="CodeFragment">OrderBy</span></span> in order to preserve strong typing when possible.)
+These methods correspond to their `System.Linq.Queryable` counterparts, except that they operate on `IQueryable` instead of `IQueryable<T>` and use strings instead of lambda expressions to express predicates, selectors, and orderings. `IQueryable` is the non-generic base interface for `IQueryable<T>`, so the methods can be used even when `T` isn’t known on beforehand, i.e. when the source of a query is dynamically determined. (Note that because a dynamic predicate or ordering does not affect the result type, generic overloads are provided for `Where` and `OrderBy` in order to preserve strong typing when possible.)
 
 The <span class="CodeFragment">predicate</span>, <span class="CodeFragment">selector</span>, <span class="CodeFragment">ordering</span>, <span class="SpellE"><span class="CodeFragment">keySelector</span></span>, and <span class="SpellE"><span class="CodeFragment">elementSelector</span></span> parameters are strings containing expressions written in the [expression language](#_Expression_Language). In the expression strings, the members of the [current instance](#_Current_Instance) are automatically in scope and the instance itself can be referenced using the keyword <span class="CodeFragment">it</span>.
 
