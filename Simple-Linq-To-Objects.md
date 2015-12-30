@@ -1,1 +1,1 @@
-This program is the Hello World of the LINQ samples and is designed to show you how simple LINQ to Objects queries can be. It shows the minimal code necessary to write a LINQ to Objects query over a list.
+This [program](../../blob/master/CSharpSamples/LinqSamples/SimpleLinqToObjects/SimpleLinqToObjects/Program.cs) is the Hello World of the LINQ samples and is designed to show you how simple LINQ to Objects queries can be. It shows the minimal code necessary to write a LINQ to Objects query over a list.
