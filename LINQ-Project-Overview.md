@@ -1,22 +1,11 @@
-The LINQ Project
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-The LINQ Project
-.NET Language Integrated Query
-February 2007
- 
- 
+#The LINQ Project
+
+##.NET Language Integrated Query - February 2007
+
 Don Box, Architect, Microsoft Corporation and 
 Anders Hejlsberg, Technical Fellow,
 Microsoft Corporation
+
 This is a preliminary document and may be
 changed substantially prior to final commercial release of the software
 described herein.
@@ -57,13 +46,7 @@ All other trademarks
 are property of their respective owners.
  
  
- 
- 
- 
- 
- 
- 
-.NET Language Integrated Query 
+##.NET Language Integrated Query 
 After two decades, the industry has reached a stable point
 in the evolution of object oriented programming technologies. Programmers now
 take for granted features like classes, objects, and methods. In looking at the
