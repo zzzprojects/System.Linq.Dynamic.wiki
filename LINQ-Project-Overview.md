@@ -2,48 +2,38 @@
 
 ##.NET Language Integrated Query - February 2007
 
-Don Box, Architect, Microsoft Corporation and 
-Anders Hejlsberg, Technical Fellow,
-Microsoft Corporation
+_Don Box, Architect, Microsoft Corporation and Anders Hejlsberg, Technical Fellow, Microsoft Corporation_
 
 This is a preliminary document and may be
 changed substantially prior to final commercial release of the software
 described herein.
-The information
-contained in this document represents the current view of Microsoft Corporation
+
+The information contained in this document represents the current view of Microsoft Corporation
 on the issues discussed as of the date of publication.  Because Microsoft must respond to changing
 market conditions, it should not be interpreted to be a commitment on the part
 of Microsoft, and Microsoft cannot guarantee the accuracy of any information
 presented after the date of publication.
-This White Paper is
-for informational purposes only. 
-MICROSOFT MAKES NO WARRANTIES, EXPRESS, IMPLIED OR STATUTORY, AS TO THE
-INFORMATION IN THIS DOCUMENT.
-Complying with all
-applicable copyright laws is the responsibility of the user.  Without limiting the rights under copyright,
-no part of this document may be reproduced, stored in or introduced into a
-retrieval system, or transmitted in any form or by any means (electronic,
-mechanical, photocopying, recording, or otherwise), or for any purpose, without
+
+This White Paper is for informational purposes only. MICROSOFT MAKES NO WARRANTIES, EXPRESS, IMPLIED OR STATUTORY, AS TO THE INFORMATION IN THIS DOCUMENT. 
+
+Complying with all applicable copyright laws is the responsibility of the user.  Without limiting the rights under copyright, no part of this document may be reproduced, stored in or introduced into a retrieval system, or transmitted in any form or by any means (electronic, mechanical, photocopying, recording, or otherwise), or for any purpose, without
 the express written permission of Microsoft Corporation.
-Microsoft may have
-patents, patent applications, trademarks, copyrights, or other intellectual
+
+Microsoft may have patents, patent applications, trademarks, copyrights, or other intellectual
 property rights covering subject matter in this document.  Except as expressly provided in any written
 license agreement from Microsoft, the furnishing of this document does not give
 you any license to these patents, trademarks, copyrights, or other intellectual
 property.
-Unless otherwise
-noted, the companies, organizations, products, domain names, e-mail addresses,
-logos, people, places, and events depicted in examples herein are
-fictitious.  No association with any real
-company, organization, product, domain name, e-mail address, logo, person,
-place, or event is intended or should be inferred.  
-Ó 2007 Microsoft Corporation. 
-All rights reserved.
+
+Unless otherwise noted, the companies, organizations, products, domain names, e-mail addresses, logos, people, places, and events depicted in examples herein are fictitious.  No association with any real company, organization, product, domain name, e-mail address, logo, person, place, or event is intended or should be inferred.  
+
+&copy; 2007 Microsoft Corporation. All rights reserved.
+
 Microsoft, MS-DOS,
 Windows, Windows Server, Windows Vista, Visual Studio are either registered trademarks or trademarks
 of Microsoft Corporation in the United States and/or other countries.
-All other trademarks
-are property of their respective owners.
+
+All other trademarks are property of their respective owners.
  
  
 ##.NET Language Integrated Query 
