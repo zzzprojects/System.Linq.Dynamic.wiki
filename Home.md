@@ -21,7 +21,7 @@ We have created four sets of samples for you that are designed to help you learn
 ## Advanced Samples
 
 * [[Dynamic Query]]: Code to create LINQ queries at run time.
-* [[Reflector]]: Use LINQ to right queries against the objects in your code using the Reflection APIs.
+* [[Reflector]]: Use LINQ to write queries against the objects in your code using the Reflection APIs.
 * [[RSS]]: This sample acts as a tiny web server that aggregates several RSS feeds
 * [[SimpleLambdas]]:  Several examples of how to write and use lambda expressions.
 * [[Web Service Linq Provider]]: A sample showing how to create a LINQ provider to query Terraserver, a web service offering geographical data.
