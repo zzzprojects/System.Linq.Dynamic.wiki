@@ -179,13 +179,13 @@ The variable `e` is a reference to an expression tree that is not directly execu
 Unlike delegates, which are effectively opaque code, we can interact with the expression tree just like any
 other data structure in our program. For example, this program:
 
-Expression<Func<int, bool>> filter = n => n < 5;
- 
-BinaryExpression body  = (BinaryExpression)filter.Body;
-ParameterExpression left  = (ParameterExpression)body.Left;
-ConstantExpression right = (ConstantExpression)body.Right;
- 
-Console.WriteLine("{0} {1} {2}", left.Name, body.NodeType, right.Value);
+    Expression<Func<int, bool>> filter = n => n < 5;
+     
+    BinaryExpression body  = (BinaryExpression)filter.Body;
+    ParameterExpression left  = (ParameterExpression)body.Left;
+    ConstantExpression right = (ConstantExpression)body.Right;
+     
+    Console.WriteLine("{0} {1} {2}", left.Name, body.NodeType, right.Value);
 
 decomposes the expression tree at runtime and prints out the string:
 
@@ -203,98 +203,68 @@ languages. With extension methods third parties may augment the public contract
 of a type with new methods while still allowing individual type authors to
 provide their own specialized implementation of those methods. 
 Extension methods are defined in
-static classes as static methods, but are marked with the [System.Runtime.CompilerServices.Extension]
-attribute in CLR metadata. Languages are encouraged to provide a direct syntax
-for extension methods. In C#, extension methods are indicated by the this
-modifier which must be applied to the first parameter of the extension method. Let’s
-look at the definition of the simplest query operator, Where:
-namespace System.Linq
-{
-  using System;
-  using
-System.Collections.Generic;
- 
-  public static class Enumerable {
-    public static IEnumerable<T>
-Where<T>(
-             this
-IEnumerable<T> source,
-             Func<T, bool> predicate) {
- 
-      foreach
-(T item in source)
-        if
-(predicate(item))
-          yield
-return item;
-    }
-  }
-}
+static classes as static methods, but are marked with the **[System.Runtime.CompilerServices.Extension]** attribute in CLR metadata. Languages are encouraged to provide a direct syntax for extension methods. In C#, extension methods are indicated by the `this` modifier which must be applied to the first parameter of the extension method. Let’s look at the definition of the simplest query operator, `Where`:
+
+    namespace System.Linq
+    {
+      using System;
+      using System.Collections.Generic;
+     
+      public static class Enumerable {
+        public static IEnumerable<T> Where<T>(
+                 this IEnumerable<T> source,
+                 Func<T, bool> predicate) {
+     
+          foreach(T item in source)
+            if(predicate(item))
+              yield return item;
+        }
+      }
+    }
+
 The type of the first parameter of
 an extension method indicates what type the extension applies to. In the
-example above, the Where extension method extends the
-type IEnumerable<T>. Because Where is a
+example above, the `Where` extension method extends the
+type `IEnumerable<T>`. Because `Where` is a
 static method, we can invoke it directly just like any other static method:
-IEnumerable<string> query = Enumerable.Where(names,
-                                          s => s.Length < 6);
-However, what makes extension
-methods unique is that they can also be invoked using instance syntax:
-IEnumerable<string> query = names.Where(s => s.Length <
-6);
-Extension methods are resolved at compile-time based on
-which extension methods are in scope. When a namespace is imported with C#’s using
-statement or VB’s Import statement, all extension
-methods that are defined by static classes from that namespace are brought into
-scope. 
-The standard query operators are
-defined as extension methods in the type System.Linq.Enumerable.
-When examining the standard query operators, you’ll notice that all but a few of
-them are defined in terms of the IEnumerable<T> interface.
-This means that every IEnumerable<T>-compatible
-information source gets the standard query operators simply by adding the
-following using statement in C#:
-using System.Linq;
-// makes query operators visible
-Users that wish to replace the standard query operators for
-a specific type may either (a) define their own same-named methods on the
-specific type with compatible signatures or (b) define new same-named extension
-methods that extend the specific type. Users that want to eschew the standard
-query operators altogether can simply not put System.Linq
-into scope and write their own extension methods for IEnumerable<T>.
-Extension methods are given the
-lowest priority in terms of resolution and are only used if there is no
-suitable match on the target type and its base types. This allows user-defined
-types to provide their own query operators that take precedence over the standard
-operators. For example, consider the custom collection shown here:
-public class MySequence : IEnumerable<int>
-{
-  public IEnumerator<int>
-GetEnumerator() {
-    for (int i = 1; i <= 10; i++) 
-     
-yield return
-i; 
-  }
- 
-  IEnumerator IEnumerable.GetEnumerator()
-{
-    return
-GetEnumerator(); 
-  }
- 
-  public IEnumerable<int>
-Where(Func<int,
-bool> filter) {
-    for (int i = 1; i <= 10; i++) 
-     
-if (filter(i)) 
-       
-yield return
-i;
-  }
-}
-Given this class definition, the
-following program:
+
+    IEnumerable<string> query = Enumerable.Where(names, s => s.Length < 6);
+
+However, what makes extension methods unique is that they can also be invoked using instance syntax:
+
+    IEnumerable<string> query = names.Where(s => s.Length < 6);
+
+Extension methods are resolved at compile-time based on which extension methods are in scope. When a namespace is imported with C#’s using statement or VB’s Import statement, all extension methods that are defined by static classes from that namespace are brought into scope. 
+
+The standard query operators are defined as extension methods in the type `System.Linq.Enumerable`. When examining the standard query operators, you’ll notice that all but a few of them are defined in terms of the `IEnumerable<T>` interface.
+This means that every `IEnumerable<T>`-compatible information source gets the standard query operators simply by adding the following using statement in C#:
+
+    using System.Linq; // makes query operators visible
+
+Users that wish to replace the standard query operators for a specific type may either (a) define their own same-named methods on the specific type with compatible signatures or (b) define new same-named extension methods that extend the specific type. Users that want to eschew the standard query operators altogether can simply not put `System.Linq` into scope and write their own extension methods for `IEnumerable<T>`.
+
+Extension methods are given the lowest priority in terms of resolution and are only used if there is no suitable match on the target type and its base types. This allows user-defined types to provide their own query operators that take precedence over the standard operators. For example, consider the custom collection shown here:
+
+    public class MySequence : IEnumerable<int>
+    {
+      public IEnumerator<int> GetEnumerator() {
+        for (int i = 1; i <= 10; i++) 
+         yield return i; 
+      }
+     
+      IEnumerator IEnumerable.GetEnumerator() {
+        return GetEnumerator(); 
+      }
+     
+      public IEnumerable<int> Where(Func<int, bool> filter) {
+        for (int i = 1; i <= 10; i++) 
+         if (filter(i))        
+           yield return i;
+      }
+    }
+
+Given this class definition, the following program:
+
 MySequence
 s = new MySequence();
 foreach (int item in s.Where(n
