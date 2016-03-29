@@ -45,40 +45,21 @@ next big challenge in programming technology is to reduce the complexity of acce
 and integrating information that is not natively defined using OO technology.
 The two most common sources of non-OO information are relational databases and
 XML.
-Rather than add relational or XML-specific features to our
-programming languages and runtime, with the LINQ project we have taken a more general
-approach and are adding general purpose query facilities to the .NET Framework
+
+Rather than add relational or XML-specific features to our programming languages and runtime, with the LINQ project we have taken a more general approach and are adding general purpose query facilities to the .NET Framework
 that apply to all sources of information, not just relational or XML data. This
 facility is called .NET Language Integrated Query (LINQ).
-We use the term language
-integrated query to indicate that query is an integrated feature of the developer’s
-primary programming languages (e.g., C#, Visual Basic). Language integrated
-query allows query expressions to
-benefit from the rich metadata, compile-time syntax checking, static typing and
-IntelliSense that was previously available only to imperative code. Language
-integrated query also allows a single general purpose declarative query
-facility to be applied to all in-memory information, not just information from external
-sources.
-.NET Language Integrated Query defines a set of general
-purpose standard query operators that
-allow traversal, filter, and projection operations to be expressed in a direct
-yet declarative way in any .NET-based programming language. The standard query
-operators allow queries to be applied to any IEnumerable<T>-based
-information source. LINQ allows third parties to augment the set of standard
-query operators with new domain-specific operators that are appropriate for the
-target domain or technology. More importantly, third parties are also free to
-replace the standard query operators with their own implementations that
-provide additional services such as remote evaluation, query translation,
-optimization, etc. By adhering to the conventions of the LINQ pattern, such implementations enjoy the same language
-integration and tool support as the standard query operators.
-The extensibility of the query architecture is used in the
-LINQ project itself to provide implementations that work over both XML and SQL
-data. The query operators over XML (LINQ to XML) use an efficient, easy-to-use
-in-memory XML facility to provide XPath/XQuery functionality in the host
-programming language. The query operators over relational data (LINQ to SQL) build
-on the integration of SQL-based schema definitions into the CLR type system.
-This integration provides strong typing over relational data while retaining the
-expressive power of the relational model and the performance of query
+
+We use the term _language integrated query_ to indicate that query is an integrated feature of the developer’s
+primary programming languages (e.g., C#, Visual Basic). Language integrated query allows _query expressions_ to
+benefit from the rich metadata, compile-time syntax checking, static typing and IntelliSense that was previously available only to imperative code. Language integrated query also allows a single general purpose declarative query facility to be applied to all in-memory information, not just information from external sources.
+
+.NET Language Integrated Query defines a set of general purpose _standard query operators_ that
+allow traversal, filter, and projection operations to be expressed in a direct yet declarative way in any .NET-based programming language. The standard query operators allow queries to be applied to any `IEnumerable<T>`-based
+information source. LINQ allows third parties to augment the set of standard query operators with new domain-specific operators that are appropriate for the target domain or technology. More importantly, third parties are also free to
+replace the standard query operators with their own implementations that provide additional services such as remote evaluation, query translation, optimization, etc. By adhering to the conventions of the LINQ pattern, such implementations enjoy the same language integration and tool support as the standard query operators.
+
+The extensibility of the query architecture is used in the LINQ project itself to provide implementations that work over both XML and SQL data. The query operators over XML (LINQ to XML) use an efficient, easy-to-use in-memory XML facility to provide XPath/XQuery functionality in the host programming language. The query operators over relational data (LINQ to SQL) build on the integration of SQL-based schema definitions into the CLR type system. This integration provides strong typing over relational data while retaining the expressive power of the relational model and the performance of query
 evaluation directly in the underlying store.
 
 ##Getting Started with Standard Query Operators
@@ -120,81 +101,58 @@ To understand how language integrated query works, we need to dissect the first 
                                orderby s
                                select s.ToUpper();
 
-The local variable query is
-initialized with a query expression.
-A query expression operates on one or more information sources by applying one
-or more query operators from either the standard query operators or
-domain-specific operators.  This
-expression uses three of the standard query operators: Where, OrderBy,
-and Select. 
-Visual Basic 9.0 supports LINQ
-as well. Here’s the preceding statement written in Visual Basic 9.0: 
-Dim query As IEnumerable(Of String) = From s in names _
-                                     Where s.Length = 5 _
-                                     Order By s _
-                                     Select
-s.ToUpper()
-Both the C# and Visual Basic
-statements shown here use query expressions. Like the foreach
-statement, query expressions are a convenient declarative shorthand over code
-you could write manually. The statements above are semantically identical to
-the following explicit syntax shown in C#:
-IEnumerable<string> query = names 
-                            .Where(s => s.Length == 5) 
-                            .OrderBy(s => s)
-                            .Select(s => s.ToUpper());
-This form of query is called a method-based query. The arguments to the Where, OrderBy,
-and Select operators are called lambda expressions, which are fragments of code much like
-delegates. They allow the standard query operators to be defined individually
-as methods and strung together using dot notation. Together, these methods form
-the basis for an extensible query language.
-Language features supporting the LINQ Project
-LINQ is built entirely on general purpose language features,
-some of which are new to C# 3.0 and Visual Basic 9.0. Each of these features has
-utility on its own, yet collectively these features provide an extensible way
-to define queries and queryable API’s. In this section we explore these language
-features and how they contribute to a much more direct and declarative style of
-queries.
-Lambda Expressions and Expression Trees
-Many query operators allow the
-user to provide a function that performs filtering, projection, or key
-extraction. The query facilities build on the concept of lambda expressions,
-which provides developers with a convenient way to write functions that can be
-passed as arguments for subsequent evaluation. Lambda expressions are similar
-to CLR delegates and must adhere to a method signature defined by a delegate
-type. To illustrate this, we can expand the statement above into an equivalent
-but more explicit form using the Func delegate type:
-Func<string, bool>   filter  = s => s.Length == 5;
-Func<string, string>
-extract = s => s;
-Func<string, string>
-project = s => s.ToUpper();
- 
-IEnumerable<string> query = names.Where(filter) 
-                                 .OrderBy(extract)
-                                 .Select(project);
-Lambda expressions are the
-natural evolution of C# 2.0’s anonymous methods. For example, we could have
+The local variable query is initialized with a _query expression_. A query expression operates on one or more information sources by applying one or more query operators from either the standard query operators or domain-specific operators.  This expression uses three of the standard query operators: _Where_, _OrderBy_, and _Select_. 
+
+Visual Basic 9.0 supports LINQ as well. Here’s the preceding statement written in Visual Basic 9.0: 
+
+    Dim query As IEnumerable(Of String) = From s in names _
+                                         Where s.Length = 5 _
+                                         Order By s _
+                                         Select s.ToUpper()
+
+Both the C# and Visual Basic statements shown here use query expressions. Like the `foreach` statement, query expressions are a convenient declarative shorthand over code you could write manually. The statements above are semantically identical to the following explicit syntax shown in C#:
+
+    IEnumerable<string> query = names 
+                                .Where(s => s.Length == 5) 
+                                .OrderBy(s => s)
+                                .Select(s => s.ToUpper());
+
+This form of query is called a _method-based_ query. The arguments to the `Where`, `OrderBy`, and `Select` operators are called _lambda expressions_, which are fragments of code much like delegates. They allow the standard query operators to be defined individually as methods and strung together using dot notation. Together, these methods form
+the basis for an extensible query language. 
+
+##Language features supporting the LINQ Project
+LINQ is built entirely on general purpose language features, some of which are new to C# 3.0 and Visual Basic 9.0. Each of these features has utility on its own, yet collectively these features provide an extensible way to define queries and queryable API’s. In this section we explore these language features and how they contribute to a much more direct and declarative style of queries.
+
+##Lambda Expressions and Expression Trees
+Many query operators allow the user to provide a function that performs filtering, projection, or key extraction. The query facilities build on the concept of lambda expressions, which provides developers with a convenient way to write functions that can be passed as arguments for subsequent evaluation. Lambda expressions are similar to CLR delegates and must adhere to a method signature defined by a delegate type. To illustrate this, we can expand the statement above into an equivalent but more explicit form using the `Func` delegate type: 
+
+    Func<string, bool> filter  = s => s.Length == 5;
+    Func<string, string> extract = s => s;
+    Func<string, string> project = s => s.ToUpper();
+
+    IEnumerable<string> query = names.Where(filter) 
+                                     .OrderBy(extract)
+                                     .Select(project);
+
+Lambda expressions are the natural evolution of C# 2.0’s anonymous methods. For example, we could have
 written the previous example using anonymous methods like this:
-Func<string, bool>   filter  = delegate (string s) {
-                                   return s.Length == 5; 
-                               };
- 
-Func<string, string>
-extract = delegate (string
-s) { 
-                                   return s; 
-                               };
- 
-Func<string, string>
-project = delegate (string
-s) {
-                                   return s.ToUpper(); 
-                               };
- 
-IEnumerable<string> query = names.Where(filter) 
-                                 .OrderBy(extract)
-                                 .Select(project);
+
+    Func<string, bool>   filter  = delegate (string s) {
+                                       return s.Length == 5; 
+                                   };
+     
+    Func<string, string> extract = delegate (string s) { 
+                                       return s; 
+                                   };
+     
+    Func<string, string> project = delegate (string s) {
+                                       return s.ToUpper(); 
+                                   };
+     
+    IEnumerable<string> query = names.Where(filter) 
+                                     .OrderBy(extract)
+                                     .Select(project);
+
 In general, the developer is free to use named methods,
 anonymous methods, or lambda expressions with query operators. Lambda
 expressions have the advantage of providing the most direct and compact syntax
