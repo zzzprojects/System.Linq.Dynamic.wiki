@@ -153,62 +153,44 @@ written the previous example using anonymous methods like this:
                                      .OrderBy(extract)
                                      .Select(project);
 
-In general, the developer is free to use named methods,
-anonymous methods, or lambda expressions with query operators. Lambda
-expressions have the advantage of providing the most direct and compact syntax
-for authoring. More importantly, lambda expressions can be compiled as either
-code or data, which allows lambda expressions to be processed at runtime by
-optimizers, translators, and evaluators. 
-The namespace System.Linq.Expressions defines
-a distinguished generic type, Expression<T>, which indicates
-that an expression tree is desired
-for a given lambda expression rather than a traditional IL-based method body. Expression
-trees are efficient in-memory data representations of lambda expressions and make
-the structure of the expression transparent and explicit. 
-The determination of whether the compiler will emit
-executable IL or an expression tree is determined by how the lambda expression
-is used. When a lambda expression is assigned to a variable, field, or
-parameter whose type is a delegate, the compiler emits IL that is identical to
-that of an anonymous method. When a lambda expression is assigned to a
-variable, field, or parameter whose type is Expression<T>
-for some delegate type T, the compiler emits an expression
+In general, the developer is free to use named methods, anonymous methods, or lambda expressions with query operators. Lambda expressions have the advantage of providing the most direct and compact syntax for authoring. More importantly, lambda expressions can be compiled as either code or data, which allows lambda expressions to be processed at runtime by
+optimizers, translators, and evaluators.
+
+The namespace `System.Linq.Expressions` defines a distinguished generic type, `Expression<T>`, which indicates that an _expression tree_ is desired for a given lambda expression rather than a traditional IL-based method body. Expression trees are efficient in-memory data representations of lambda expressions and make
+the structure of the expression transparent and explicit.
+ 
+The determination of whether the compiler will emit executable IL or an expression tree is determined by how the lambda expression is used. When a lambda expression is assigned to a variable, field, or parameter whose type is a delegate, the compiler emits IL that is identical to that of an anonymous method. When a lambda expression is assigned to a
+variable, field, or parameter whose type is `Expression<T>` for some delegate type T, the compiler emits an expression
 tree instead. 
-For example, consider the
-following two variable declarations:
-Func<int, bool>             f = n => n < 5;
-Expression<Func<int, bool>> e = n => n < 5;
-The variable f
-is a reference to a delegate that is directly executable:
-bool
-isSmall = f(2); // isSmall is now true
-The variable e
-is a reference to an expression tree that is not directly executable:
-bool
-isSmall = e(2); // compile error, expressions == data
-Unlike delegates, which are
-effectively opaque code, we can interact with the expression tree just like any
+
+For example, consider the following two variable declarations:
+    Func<int, bool>             f = n => n < 5;
+    Expression<Func<int, bool>> e = n => n < 5;
+
+The variable `f` is a reference to a delegate that is directly executable:
+
+    bool isSmall = f(2); // isSmall is now true
+
+The variable `e` is a reference to an expression tree that is not directly executable:
+
+    bool isSmall = e(2); // compile error, expressions == data
+
+Unlike delegates, which are effectively opaque code, we can interact with the expression tree just like any
 other data structure in our program. For example, this program:
+
 Expression<Func<int, bool>> filter = n => n < 5;
  
-BinaryExpression
-   body  = (BinaryExpression)filter.Body;
-ParameterExpression
-left  = (ParameterExpression)body.Left;
-ConstantExpression
- right = (ConstantExpression)body.Right;
+BinaryExpression body  = (BinaryExpression)filter.Body;
+ParameterExpression left  = (ParameterExpression)body.Left;
+ConstantExpression right = (ConstantExpression)body.Right;
  
-Console.WriteLine("{0} {1} {2}", 
-                  left.Name, body.NodeType,
-right.Value);
-decomposes the expression tree
-at runtime and prints out the string:
-n
-LessThan 5
-This ability to treat expressions as data at runtime is
-critical to enable an ecosystem of third-party libraries that leverage the base
-query abstractions that are part of the platform. The LINQ to SQL data access
-implementation leverages this facility to translate expression trees to T-SQL
-statements suitable for evaluation in the store.
+Console.WriteLine("{0} {1} {2}", left.Name, body.NodeType, right.Value);
+
+decomposes the expression tree at runtime and prints out the string:
+
+>n LessThan 5
+
+This ability to treat expressions as data at runtime is critical to enable an ecosystem of third-party libraries that leverage the base query abstractions that are part of the platform. The LINQ to SQL data access implementation leverages this facility to translate expression trees to T-SQL statements suitable for evaluation in the store.
 
 ## Extension Methods
 
