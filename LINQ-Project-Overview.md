@@ -160,10 +160,11 @@ The namespace `System.Linq.Expressions` defines a distinguished generic type, `E
 the structure of the expression transparent and explicit.
  
 The determination of whether the compiler will emit executable IL or an expression tree is determined by how the lambda expression is used. When a lambda expression is assigned to a variable, field, or parameter whose type is a delegate, the compiler emits IL that is identical to that of an anonymous method. When a lambda expression is assigned to a
-variable, field, or parameter whose type is `Expression<T>` for some delegate type T, the compiler emits an expression
+variable, field, or parameter whose type is `Expression<T>` for some delegate type `T`, the compiler emits an expression
 tree instead. 
 
 For example, consider the following two variable declarations:
+
     Func<int, bool>             f = n => n < 5;
     Expression<Func<int, bool>> e = n => n < 5;
 
