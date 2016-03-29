@@ -209,7 +209,9 @@ critical to enable an ecosystem of third-party libraries that leverage the base
 query abstractions that are part of the platform. The LINQ to SQL data access
 implementation leverages this facility to translate expression trees to T-SQL
 statements suitable for evaluation in the store.
-Extension Methods
+
+## Extension Methods
+
 Lambda expressions are one important piece of the query architecture.
 Extension methods are another. Extension
 methods combine the flexibility of “duck typing” made popular in dynamic
@@ -359,7 +361,9 @@ IEnumerable<string> justStrings = vals.OfType<string>();
 When we enumerate the justStrings
 variable in a foreach statement, we’ll get a sequence of two strings “Hello”
 and “World”.
-Deferred Query Evaluation
+
+##Deferred Query Evaluation
+
 Observant readers may have noted that the standard Where
 operator is implemented using the yield
 construct introduced in C# 2.0. This implementation technique is common for all
@@ -427,7 +431,9 @@ Sum,
 Average,
 All,
 Any).
-The IQueryable<T> interface
+
+## The IQueryable<T> interface
+
 The same deferred
 execution model is usually desired for data sources that implement the query
 functionality using expression trees, such as LINQ to SQL. These data sources
@@ -451,7 +457,9 @@ the other hand, it is a great advantage to have a common type for remote
 information sources. Not only does it allow them to write polymorphic queries
 that can be used against different sources of data, but it also opens up the
 possibility for writing queries that go across domains.
-Initializing Compound Values
+
+## Initializing Compound Values
+
 Lambda expressions and extension
 methods provide us with everything we need for queries that simply filter members
 out of a sequence of values. Most query expressions also perform projection
@@ -528,7 +536,9 @@ Charles", Age=33, CanCode=true },
   new Person { Name="Everett
 Frank", Age=16, CanCode=true },
 };
-Structured values and types
+
+## Structured values and types
+
 The LINQ project supports a data-centric programming style in
 which some types exist primarily to provide a static “shape” over a structured
 value rather than a full-blown object with both state and behavior. Taking this
@@ -677,12 +687,16 @@ foreach
 In this example, we were able to create a new projection
 over the Person type that exactly matched the shape we needed for
 our processing code yet still gave us the benefits of a static type. 
-More Standard Query Operators
+
+##More Standard Query Operators
+
 On top of the basic query facilities described above, a
 number of operators provide useful ways of manipulating sequences and composing
 queries, giving the user a high degree of control over the result within the
 convenient framework of the standard query operators.
-Sorting and Grouping
+
+## Sorting and Grouping
+
 In general, the evaluation of a query results in a sequence
 of values that are produced in some order that is intrinsic in the underlying
 information sources. To give developers explicit control over the order in
@@ -841,7 +855,9 @@ of length 7
 Note from this example that the projected type does not need
 to be the same as the source. In this case, we created a grouping of integers
 to characters from a sequence of strings.
-Aggregation Operators
+
+## Aggregation Operators
+
 Several standard query operators
 are defined for aggregating a sequence of values into a single value. The most
 general aggregation operator is Aggregate, which is defined
@@ -904,9 +920,10 @@ int total2
 = names.Sum(s => s.Length); // total2 == 46
 Note that the second Sum statement
 is equivalent to the previous example using Aggregate. 
-Select vs. SelectMany
-The Select
-operator requires the transform function to produce one value for each value in
+
+## Select vs. SelectMany
+
+The Select operator requires the transform function to produce one value for each value in
 the source sequence. If your transform function returns a value that is itself
 a sequence, it is up to the consumer to traverse the sub-sequences manually.
 For example, consider this program that breaks strings into tokens using the
@@ -975,7 +992,9 @@ parameter passed in from the outer source. Thus people.Where
 is called once for each n, with the resulting sequences
 flattened by SelectMany for the final output. The result is a sequence
 of all the people whose name appears in the names array.
-Join Operators
+
+## Join Operators
+
 In an object oriented program, objects that are related to
 each other will typically be linked up with object references which are easy to
 navigate. The same usually does not hold true for external information sources,
@@ -1037,7 +1056,9 @@ This call produces a sequence of the names you started out
 with paired with the number of people who have that name. Thus, the GroupJoin
 operator allows you to base your results on the whole “set of matches” for an
 outer element.
-Query syntax
+
+## Query syntax
+
 C#’s existing foreach statement provides a declarative
 syntax for iteration over the .NET Framework’s IEnumerable/IEnumerator
 methods.  The foreach
@@ -1285,7 +1306,9 @@ by the provision of two LINQ-enabled
 API’s, namely LINQ to SQL, which implements the LINQ pattern for SQL-based data
 access, and LINQ to XML which allows LINQ queries over XML data. Both of these are
 described in the following sections.
-LINQ to SQL: SQL Integration
+
+## LINQ to SQL: SQL Integration
+
 .NET Language Integrated Query can be used to query
 relational data stores without leaving the syntax or compile-time environment
 of the local programming language.  This
@@ -1417,7 +1440,9 @@ to Orders as a property of the Customer class
 using mapping, so that you do not need explicit joins to tie the two together.
 External mapping files allow the mapping to be separated from the object model
 for richer mapping capabilities.
-LINQ to XML: XML Integration
+
+## LINQ to XML: XML Integration
+
 .NET Language Integrated Query for XML (LINQ to XML) allows
 XML data to be queried using the standard query operators as well as
 tree-specific operators that provide XPath-like navigation through descendants,
@@ -1575,7 +1600,9 @@ gets all items in the Descendants collection of x with the
 name Person, while the expression e.@Age
 finds all the XAttributes with the name Age. The Value property gets the first attribute in the collection and calls
 the Value property on that attribute. 
-Summary
+
+## Summary
+
 .NET Language Integrated Query adds query capabilities to
 the CLR and the languages that target it. The query facility builds on lambda
 expressions and expression trees to allow predicates, projections, and key
@@ -1585,7 +1612,9 @@ query operators defined by the LINQ project work over any IEnumerable<T>-based
 information source, and are integrated with ADO.NET (LINQ to SQL) and System.Xml
 (LINQ to XML) to allow relational and XML data to gain the benefits of language
 integrated query.
-Standard Query Operators in a Nutshell
+
+## Standard Query Operators in a Nutshell
+
   Where
   Restriction operator
   based on predicate function
