@@ -265,73 +265,46 @@ Extension methods are given the lowest priority in terms of resolution and are o
 
 Given this class definition, the following program:
 
-MySequence
-s = new MySequence();
-foreach (int item in s.Where(n
-=> n > 3))
-    Console.WriteLine(item);
-will use the MySequence.Where
-implementation, not the extension method, as instance methods take precedence
+    MySequence s = new MySequence();
+    foreach (int item in s.Where(n => n > 3))
+        Console.WriteLine(item);
+
+will use the `MySequence.Where` implementation, not the extension method, as instance methods take precedence
 over extension methods. 
-The OfType
-operator is one of the few standard query operators that doesn’t extend an IEnumerable<T>-based
-information source. Let’s look at the OfType query operator:
-public static IEnumerable<T>
-OfType<T>(this IEnumerable
-source) {
-  foreach (object item in
-source) 
-    if (item is T) 
-      yield return (T)item;
-}
-OfType accepts
-not only IEnumerable<T>-based sources, but also sources that
-are written against the non-parameterized IEnumerable
-interface that was present in version 1 of the .NET Framework. The OfType
-operator allows users to apply the standard query operators to classic .NET
-collections like this:
-// "classic" cannot be used directly with query
-operators
-IEnumerable
-classic = new OlderCollectionType();
- 
-// "modern" can be used directly with query operators
-IEnumerable<object> modern = classic.OfType<object>();
-In this example, the variable modern yields
-the same sequence of values as does classic,
-however, its type is compatible with modern IEnumerable<T>
-code, including the standard query operators. 
-The OfType
-operator is also useful for newer information sources, as it allows filtering
-values from a source based on type. When producing the new sequence, OfType
-simply omits members of the original sequence that that are not compatible with
-the type argument. Consider this simple program that extracts strings from a
-heterogeneous array:
-object[]
-vals = { 1, "Hello", true, "World",
-9.1 };
-IEnumerable<string> justStrings = vals.OfType<string>();
-When we enumerate the justStrings
-variable in a foreach statement, we’ll get a sequence of two strings “Hello”
+
+The `OfType` operator is one of the few standard query operators that doesn’t extend an `IEnumerable<T>`-based
+information source. Let’s look at the `OfType` query operator:
+
+    public static IEnumerable<T> OfType<T>(this IEnumerable source) {
+      foreach (object item in source) 
+        if (item is T) 
+          yield return (T)item;
+    }
+
+`OfType` accepts not only `IEnumerable<T>`-based sources, but also sources that are written against the non-parameterized `IEnumerable` interface that was present in version 1 of the .NET Framework. The `OfType` operator allows users to apply the standard query operators to classic .NET collections like this:
+
+	// "classic" cannot be used directly with query operators
+	IEnumerable classic = new OlderCollectionType();
+	 
+	// "modern" can be used directly with query operators
+	IEnumerable<object> modern = classic.OfType<object>();
+
+In this example, the variable modern yields the same sequence of values as does classic, however, its type is compatible with modern `IEnumerable<T>` code, including the standard query operators. 
+
+The `OfType` operator is also useful for newer information sources, as it allows filtering values from a source based on type. When producing the new sequence, `OfType` simply omits members of the original sequence that that are not compatible with the type argument. Consider this simple program that extracts strings from a heterogeneous array:
+
+    object[] vals = { 1, "Hello", true, "World", 9.1 };
+    IEnumerable<string> justStrings = vals.OfType<string>();
+
+When we enumerate the `justStrings` variable in a `foreach` statement, we’ll get a sequence of two strings “Hello”
 and “World”.
 
 ##Deferred Query Evaluation
 
-Observant readers may have noted that the standard Where
-operator is implemented using the yield
-construct introduced in C# 2.0. This implementation technique is common for all
-of the standard operators that return sequences of values. The use of yield
-has an interesting benefit which is that the query is not actually evaluated
-until it is iterated over, either with a foreach
-statement or manually using the underlying GetEnumerator
-and MoveNext methods. This deferred evaluation allows queries
-to be kept as IEnumerable<T>-based values that can be evaluated
-multiple times, each time yielding potentially different results. 
-For many applications, this is exactly the behavior that is
-desired. For applications that want to cache the results of query evaluation,
-two operators, ToList and ToArray, are provided that
-force the immediate evaluation of the query and return either a List<T>
-or an array containing the results of the query evaluation. 
+Observant readers may have noted that the standard `Where` operator is implemented using the `yield` construct introduced in C# 2.0. This implementation technique is common for all of the standard operators that return sequences of values. The use of `yield` has an interesting benefit which is that the query is not actually evaluated until it is iterated over, either with a `foreach` statement or manually using the underlying `GetEnumerator` and `MoveNext` methods. This deferred evaluation allows queries to be kept as `IEnumerable<T>`-based values that can be evaluated multiple times, each time yielding potentially different results. 
+
+For many applications, this is exactly the behavior that is desired. For applications that want to cache the results of query evaluation, two operators, `ToList` and `ToArray`, are provided that force the immediate evaluation of the query and return either a `List<T>` or an array containing the results of the query evaluation.  
+
 To see how deferred query
 evaluation works consider this program that runs a simple query over an array:
 // declare a variable containing some strings
