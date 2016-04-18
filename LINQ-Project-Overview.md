@@ -350,29 +350,13 @@ that return singleton values (e.g., First, ElementAt, Sum, Average, All, Any).
 
 ## The IQueryable<T> interface
 
-The same deferred
-execution model is usually desired for data sources that implement the query
-functionality using expression trees, such as LINQ to SQL. These data sources
-can benefit from implementing the IQueryable<T>
-interface for which all the query operators required by the LINQ pattern are
-implemented using expression trees. Each IQueryable<T>
-has a representation of “the code needed to run the query” in the form of an
-expression tree. All the deferred query operators return a new IQueryable<T>
-which augments that expression tree with a representation of a call to that
-query operator. Thus, when it becomes time to evaluate the query, typically
-because the IQueryable<T>
-is enumerated, the data source can process the expression tree representing the
-whole query in one batch. As an example, a complicated LINQ to SQL query
-obtained by numerous calls to query operators, may result in only a single SQL
+The same deferred execution model is usually desired for data sources that implement the query functionality using expression trees, such as LINQ to SQL. These data sources can benefit from implementing the `IQueryable<T>`
+interface for which all the query operators required by the LINQ pattern are implemented using expression trees. Each `IQueryable<T>` has a representation of “the code needed to run the query” in the form of an expression tree. All the deferred query operators return a new `IQueryable<T>` which augments that expression tree with a representation of a call to that query operator. Thus, when it becomes time to evaluate the query, typically because the `IQueryable<T>`
+is enumerated, the data source can process the expression tree representing the whole query in one batch. As an example, a complicated LINQ to SQL query obtained by numerous calls to query operators, may result in only a single SQL
 query getting sent to the database.
-The benefit for
-data source implementers of reusing this deferring functionality by
-implementing the IQueryable<T>
-interface is obvious. To the clients who write the queries, on
-the other hand, it is a great advantage to have a common type for remote
-information sources. Not only does it allow them to write polymorphic queries
-that can be used against different sources of data, but it also opens up the
-possibility for writing queries that go across domains.
+
+The benefit for data source implementers of reusing this deferring functionality by implementing the `IQueryable<T>`
+interface is obvious. To the clients who write the queries, on the other hand, it is a great advantage to have a common type for remote information sources. Not only does it allow them to write polymorphic queries that can be used against different sources of data, but it also opens up the possibility for writing queries that go across domains.
 
 ## Initializing Compound Values
 
