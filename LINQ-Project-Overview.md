@@ -307,56 +307,46 @@ For many applications, this is exactly the behavior that is desired. For applica
 
 To see how deferred query
 evaluation works consider this program that runs a simple query over an array:
-// declare a variable containing some strings
-string[] names = { "Allen", "Arthur",
-"Bennett" };
- 
-// declare a variable that represents a query
-IEnumerable<string> ayes = names.Where(s => s[0] == 'A');
- 
-// evaluate the query
-foreach (string item in ayes) 
-  Console.WriteLine(item);
- 
-// modify the original information source
-names[0]
-= "Bob";
- 
-// evaluate the query again, this time no "Allen"
-foreach (string item in ayes) 
-    Console.WriteLine(item);
-The query is evaluated each time
-the variable ayes is iterated over. To indicate that a cached copy of
-the results is needed, we can simply append a ToList or ToArray
-operator to the query like this:
-// declare a variable containing some strings
-string[] names = { "Allen", "Arthur",
-"Bennett" };
- 
-// declare a variable that represents the result
-// of an immediate query evaluation
-string[]
-ayes = names.Where(s => s[0] == 'A').ToArray();
- 
-// iterate over the cached query results
-foreach (string item in ayes) 
-    Console.WriteLine(item);
- 
-// modifying the original source has no effect on ayes
-names[0]
-= "Bob";
- 
-// iterate over result again, which still contains
-"Allen"
-foreach (string item in ayes)
-    Console.WriteLine(item);
-Both ToArray and ToList force
-immediate query evaluation. The same is true for the standard query operators
-that return singleton values (e.g., First, ElementAt,
-Sum,
-Average,
-All,
-Any).
+
+	// declare a variable containing some strings
+	string[] names = { "Allen", "Arthur", "Bennett" };
+	 
+	// declare a variable that represents a query
+	IEnumerable<string> ayes = names.Where(s => s[0] == 'A');
+	 
+	// evaluate the query
+	foreach (string item in ayes) 
+	  Console.WriteLine(item);
+	 
+	// modify the original information source
+	names[0] = "Bob";
+	 
+	// evaluate the query again, this time no "Allen"
+	foreach (string item in ayes) 
+	    Console.WriteLine(item);
+
+The query is evaluated each time the variable `ayes` is iterated over. To indicate that a cached copy of the results is needed, we can simply append a `ToList` or `ToArray` operator to the query like this:
+
+	// declare a variable containing some strings
+	string[] names = { "Allen", "Arthur", "Bennett" };
+	 
+	// declare a variable that represents the result
+	// of an immediate query evaluation
+	string[] ayes = names.Where(s => s[0] == 'A').ToArray();
+	 
+	// iterate over the cached query results
+	foreach (string item in ayes) 
+	    Console.WriteLine(item);
+	 
+	// modifying the original source has no effect on ayes
+	names[0] = "Bob";
+	 
+	// iterate over result again, which still contains "Allen"
+	foreach (string item in ayes)
+	    Console.WriteLine(item);
+
+Both ToArray and ToList force immediate query evaluation. The same is true for the standard query operators
+that return singleton values (e.g., First, ElementAt, Sum, Average, All, Any).
 
 ## The IQueryable<T> interface
 
