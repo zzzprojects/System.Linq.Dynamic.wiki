@@ -6,10 +6,10 @@ of scenarios, but for others a string-based representation may be more convenien
 capability. The API is located in the `Dynamic.cs` source file and provides:
 
 - Dynamic parsing of strings to produce expression trees (the [ParseLambda](#the-parselambda-methods) and [Parse](#the-parse-method) methods)
-- Dynamic creation of “Data Classes” (the [CreateClass](#_dynamic_class_creation) methods)
+- Dynamic creation of “Data Classes” (the [CreateClass](#dynamic-data-classes) methods)
 - Dynamic string-based querying through LINQ providers (the [IQueryable extension methods](#iqueryable-extension-methods))
 
-The Dynamic Expression API relies on a simple [expression language](#expression-Language) for formulating expressions and queries in strings.
+The Dynamic Expression API relies on a simple [expression language](#expression-language) for formulating expressions and queries in strings.
 
 # Dynamic Expression API
 
