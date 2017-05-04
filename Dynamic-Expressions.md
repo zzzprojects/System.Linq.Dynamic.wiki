@@ -2,14 +2,14 @@
 
 Database applications frequently rely on "Dynamic SQL" — queries that are constructed at run-time through program logic. The LINQ infrastructure supports similar capabilities 
 through dynamic construction of expression trees using the classes in the `System.Linq.Expressions` namespace. Expression trees are an appropriate abstraction for a variety 
-of scenarios, but for others a string-based representation may be more convenient. The [Dynamic Expression API](#Dynamic-Expression-API) extends the core LINQ API with that 
+of scenarios, but for others a string-based representation may be more convenient. The [Dynamic Expression API](#dynamic-expression-api) extends the core LINQ API with that 
 capability. The API is located in the `Dynamic.cs` source file and provides:
 
-- Dynamic parsing of strings to produce expression trees (the [ParseLambda](#The-ParseLambda-Methods) and [Parse](#The-Parse-Method) methods)
-- Dynamic creation of “Data Classes” (the [CreateClass](#_Dynamic_Class_Creation) methods)
-- Dynamic string-based querying through LINQ providers (the [IQueryable extension methods](#IQueryable-Extension-Methods))
+- Dynamic parsing of strings to produce expression trees (the [ParseLambda](#the-parselambda-methods) and [Parse](#the-parse-method) methods)
+- Dynamic creation of “Data Classes” (the [CreateClass](#_dynamic_class_creation) methods)
+- Dynamic string-based querying through LINQ providers (the [IQueryable extension methods](#iqueryable-extension-methods))
 
-The Dynamic Expression API relies on a simple [expression language](#Expression-Language) for formulating expressions and queries in strings.
+The Dynamic Expression API relies on a simple [expression language](#expression-Language) for formulating expressions and queries in strings.
 
 # Dynamic Expression API
 
@@ -65,7 +65,7 @@ LambdaExpression e = DynamicExpression.ParseLambda(new ParameterExpression[] { x
 
 the parsing operation will include an [implicit conversion](#_Conversions) to the given result type, in this case yielding an Expression instance.
 
-The [second](#ParseLambda2) `ParseLambda` overload parses a lambda expression with a single unnamed parameter of a specified `argumentType`. This method corresponds to calling the 
+The [second](#parselambda2) `ParseLambda` overload parses a lambda expression with a single unnamed parameter of a specified `argumentType`. This method corresponds to calling the 
 first `ParseLambda` overload with a `parameters` argument containing a single `ParameterExpression` with an empty or null `Name` property.
 
 ­When parsing a lambda expression with a single unnamed parameter, the members of the unnamed parameter are automatically in scope in the expression string, and the [current instance](#current-instance) 
