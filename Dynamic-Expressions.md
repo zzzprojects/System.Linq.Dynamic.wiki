@@ -382,7 +382,7 @@ In the table, `x`, `y`, and `z` denote expressions, `T` denotes a [type](#_Types
 | Additive | `x + y` | Addition or string concatenation. Performs string concatenation if either operand is of type `String`. Otherwise, performs addition for the supported types `Int32`, `UInt32`, `Int64`, `UInt64`, `Decimal`, `Single`, `Double`, `DateTime`, and `TimeSpan`. |
 | Additive | `x – y` | Subtraction. Supported types are `Int32`, `UInt32`, `Int64`, `UInt64`, `Decimal`, `Single`, `Double`, `DateTime`, and `TimeSpan`. |
 | Additive | `x & y` | String concatenation. Operands may be of any type. |
-| Relational | `x = y` <br/> `x == y` | Equal. Supported for reference types and the [primitive types](#_Predefined_types). Assignment is not supported. |
+| Relational | `x = y` <br/> `x == y` | Equal. Supported for reference types and the [primitive types](#_Predefined_types). Assignment is not supported.   Comparison with null:`x == null` is supported, but `x is null` is not supported. |
 | Relational | `x != y` <br/> `x <> y` | Not equal. Supported for reference types and the [primitive types](#_Predefined_types). |
 | Relational | `x < y` | Less than. Supported for all [primitive types](#_Predefined_types) except `Boolean`, `Object` and `Guid`. |
 | Relational | `x > y` | Greater than. Supported for all [primitive types](#_Predefined_types) except `Boolean`, `Object` and `Guid`. |
