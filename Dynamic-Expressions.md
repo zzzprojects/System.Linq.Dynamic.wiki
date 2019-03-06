@@ -405,7 +405,7 @@ or report an ambiguity error if no single best match can be identified.
 
 Note that constructor invocations are not prefixed by `new`. The following example creates a `DateTime` instance for a specfic year, month, and day using a constructor invocation:
 
-```charp
+```csharp
 orders.Where("OrderDate >= DateTime(2007, 1, 1)");
 ```
 
@@ -414,14 +414,14 @@ orders.Where("OrderDate >= DateTime(2007, 1, 1)");
 A data object initializer creates a [data class](#_Dynamic_Data_Classes) and returns an instance of that class. The properties of the data class are inferred from the data object initializer. 
 Specifically, a data object initializer of the form
 
-```charp
+```csharp
 new(e1 as p1, e2 as p2, e3 as p3)
 ```
 
 The above creates a data class with three properties, `p1`, `p2`, and `p3`, the types of which are inferred from the expressions `e1`, `e2`, and `e3`, and returns an instance of that data class with 
 the properties initialized to the values computed by `e1`, `e2`, and `e3`. A property initializer may omit the `as` keyword and the property name provided the associated expression is a field or property access.
 
-```charp
+```csharp
 customers.Select("new(CompanyName as Name, Phone)");
 ```
 
@@ -432,13 +432,13 @@ The above example creates a data class with two properties, `Name` and `Phone`, 
 When parsing a lambda expression with a single unnamed parameter, the members of the unnamed parameter are automatically in scope in the expression string, and the [current instance](#_Current_Instance) 
 given by the unnamed parameter can be referenced in whole using the keyword `it`. For example:
 
-```charp
+```csharp
 customers.Where("Country = @0", country);
 ```
 
 is equivalent to
 
-```charp
+```csharp
 customers.Where("it.Country = @0", country);
 ```
 
