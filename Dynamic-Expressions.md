@@ -232,7 +232,7 @@ The above example orders a sequence of products by ascending category name and, 
 ```csharp
 products.OrderBy("ProductItems.Count");
 ```
-The above example orders a sequence of products by ascending product items count. (event there is no ProductItemCount column you can use related property linq methods.)
+The above example orders a sequence of products by ascending product items count. (even there is no ProductItemCount column you can use related property LINQ methods.)
 
 # The ParseException Class
 
