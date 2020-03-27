@@ -229,6 +229,11 @@ products.OrderBy("Category.CategoryName, UnitPrice descending");
 
 The above example orders a sequence of products by ascending category name and, within each category, descending unit price.
 
+```csharp
+products.OrderBy("ProductItems.Count");
+```
+The above example orders a sequence of products by ascending product items count. (event there is no ProductItemCount column you can use related property linq methods.)
+
 # The ParseException Class
 
 The Dynamic Expression API reports parsing errors using the `System.Linq.Dynamic.ParseException` class. The `Position` property of the `ParseException` class gives the character index 
