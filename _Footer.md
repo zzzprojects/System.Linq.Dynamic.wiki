@@ -1,4 +1,4 @@
-## This package is deprecated (no longer maintained)
+# This package is deprecated (no longer maintained)
 
 Use System.Linq.Dynamic.Core instead
 
